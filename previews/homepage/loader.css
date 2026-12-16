@@ -1,0 +1,16 @@
+.medusha {
+ position:fixed; inset:0; z-index:9999; background:#ffd076;
+ display:grid; place-items:center; overflow:hidden; transition:opacity .55s ease;
+}
+.medusha[hidden]{display:none}
+.medusha.done{opacity:0;pointer-events:none}
+.garden{position:relative;width:min(196px,76vw);height:0}
+.flower,.bee,.track{position:absolute;left:50%}
+.flower{left:calc(50% - 31px);top:-33px;transform-origin:24px 65px}
+.bee{width:34.3421px;height:31.9462px;margin:-15.9731px 0 0 -17.17105px;top:0;transform:translate(-33.66px,-45.55px) rotate(13.09deg)}
+.bee img{width:100%;display:block}
+.track{left:0;top:68px;width:100%;height:12px;background:#e7e0d4;border-radius:10px;overflow:hidden}
+.track i{display:block;height:100%;width:0;background:#3d2917;border-radius:inherit;transition:width .48s ease-in-out}
+.demo .track i{transition:none}
+@media(prefers-reduced-motion:reduce){.medusha,.track i{transition:none}}
+body:has(.demo){background:#ffd076}.demo.done{transition:none}

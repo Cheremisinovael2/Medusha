@@ -1,0 +1,81 @@
+const select = selector => document.querySelector(selector);
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const loader = createLoader(select('.medusha'));
+const resources = [document.fonts.ready, ...Array.from(document.querySelectorAll('header img'), img => img.decode())];
+const ready = Promise.race([Promise.allSettled(resources), new Promise(resolve => setTimeout(resolve, 8000))]);
+let completed = 0;
+resources.forEach(task => task.catch(() => {}).then(() => loader.progress(++completed/resources.length)));
+ready.then(() => loader.waitFor([])).then(() => {
+  document.body.classList.remove('loading');
+  const reveal = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add('show');
+      reveal.unobserve(entry.target);
+    }
+  }, {threshold:0.08});
+  document.querySelectorAll('[data-up]').forEach(node => reveal.observe(node));
+});
+
+const vision = select('#vision');
+const topics = [...document.querySelectorAll('.slides article')];
+const mask = select('#leaf path');
+let rotation = 0;
+let frame;
+function rotateMask(target) {
+  cancelAnimationFrame(frame);
+  const from = rotation;
+  const start = performance.now();
+  function turn(time) {
+    const t = reduced.matches ? 1 : Math.min(1, Math.max(0, time - start) / 1050);
+    rotation = from + (target - from) * (1 - Math.cos(Math.PI * t)) / 2;
+    mask.setAttribute('transform', 'translate(.5 .5) rotate(' + (45 + rotation) + ') scale(.002051) translate(-239.52 -236.49)');
+    if (t < 1) frame = requestAnimationFrame(turn);
+  }
+  turn(start);
+}
+let current = -1;
+function updateVision() {
+  const box = vision.getBoundingClientRect();
+  const travel = box.height - select('.pin').offsetHeight;
+  const step = Math.max(0, Math.min(3, Math.floor(-box.top/travel*4)));
+  if (step === current) return;
+  current = step;
+  topics.forEach((topic,index) => topic.setAttribute('aria-hidden',index !== step));
+  rotateMask(step * 90);
+}
+addEventListener('scroll',updateVision,{passive:true});
+addEventListener('resize',updateVision);
+updateVision();
+
+document.querySelectorAll('#faq button').forEach(button => {
+  button.onclick = () => {
+    const open = button.getAttribute('aria-expanded') === 'true';
+    document.querySelectorAll('#faq button').forEach(item => item.setAttribute('aria-expanded',item === button && !open));
+  };
+});
+
+const rail = select('.rail');
+let sliding = false;
+async function slide(next) {
+  if (sliding) return;
+  sliding = true;
+  const distance = rail.children[1].offsetLeft - rail.children[0].offsetLeft;
+  if (next) rail.append(rail.firstElementChild.cloneNode(true));
+  else rail.prepend(rail.lastElementChild);
+  const frames = ['translateX(0)','translateX(-'+distance+'px)'];
+  const animation = rail.animate({transform:next ? frames : frames.reverse()},
+    {duration:reduced.matches ? 0 : 650,easing:'cubic-bezier(.45,0,.2,1)'});
+  await animation.finished;
+  if (next) {
+    rail.lastElementChild.remove();
+    rail.append(rail.firstElementChild);
+  }
+  sliding = false;
+}
+select('.carousel button').onclick = () => slide(false);
+select('.carousel button:last-child').onclick = () => slide(true);
+const dialog = select('dialog');
+select('#cart').onclick = () => dialog.showModal();
+select('dialog a').onclick = () => dialog.close();
+
