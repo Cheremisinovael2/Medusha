@@ -1738,3 +1738,227 @@ header .hero {
     height: 95vw;
   }
 }
+
+.craft-page .gift h2 {
+  line-height: 1.03;
+  word-spacing: -0.13em;
+}
+.craft-page .gift h2 span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.24em;
+}
+.inside main .craft-page .gift h2 img {
+  width: auto;
+  height: 0.77em;
+}
+.inside main .craft-page .gift h2 span:last-child img {
+  height: 0.6em;
+}
+.tours-page .intro {
+  padding-top: 5vw;
+}
+.tours-page .intro h1 img,
+.tasting > span img {
+  filter: brightness(0) saturate(100%) invert(72%) sepia(10%) saturate(1060%)
+    hue-rotate(182deg);
+}
+.tours-page .landscape h2 {
+  width: 100%;
+}
+.tours-page .landscape h2 span {
+  margin-left: 1.75em;
+}
+.tours-page .landscape h2 img {
+  filter: brightness(0.28);
+}
+.tours-page .memory {
+  margin: 4.5vw auto 5.5vw;
+}
+.tours-page .landscape > div {
+  font-size: clamp(13px, 1.58vw, 26px);
+}
+.tours-page .landscape small {
+  width: 18vw;
+  left: 64%;
+}
+.tours-page .tasting {
+  margin-bottom: 4vw;
+}
+.tours-page .tasting > div {
+  width: 45%;
+  font-size: 2.1vw;
+}
+.tours-page .tasting small {
+  left: 56%;
+}
+.tours-page .tasting::after {
+  display: none;
+}
+.tours-page .craft-panel p {
+  width: 33%;
+  font-size: clamp(14px, 1.65vw, 26px);
+}
+.tours-page .craft-panel > img {
+  left: 4%;
+  top: 54%;
+}
+.tours-page .craft-panel figure:nth-child(3) img {
+  mask: url(assets/clover-mask.svg) center/contain no-repeat;
+}
+.tours-page .craft-panel figure:nth-child(3)::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  aspect-ratio: 1;
+  background: var(--sun);
+  border-radius: 0.7vw;
+}
+.tours-page .visitors {
+  margin: 0;
+  padding: 0 0 4.4vw;
+}
+.visitors h2 {
+  margin-left: 1.4vw;
+}
+.visitors h2 span {
+  display: block;
+  margin-left: 5.9em;
+}
+.visitors div {
+  padding: 0 2.5vw;
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  gap: 2.4vw;
+}
+.visitors img {
+  flex: none;
+  width: 23vw;
+  aspect-ratio: 33/38;
+  scroll-snap-align: center;
+}
+.safety {
+  background: var(--sun);
+  display: grid;
+  grid-template-columns: 56fr 35fr;
+  align-items: center;
+  gap: 5vw;
+  padding: 2vw 2.2vw;
+}
+.safety > img:first-child {
+  height: 100%;
+  min-height: 28vw;
+}
+.safety > img:last-child {
+  width: 5.7vw;
+  position: absolute;
+  right: 2.7vw;
+  bottom: 2.7vw;
+  transform: scaleX(-1);
+}
+.safety h2 {
+  margin-bottom: 2vw;
+}
+.safety p {
+  width: 78%;
+  font-size: clamp(12px, 1.08vw, 20px);
+}
+.safety p + p {
+  margin-top: 1.25em;
+}
+.tours-page .booking {
+  padding: 5vw 3.5vw 3.5vw;
+  margin: 4.4vw auto;
+}
+.booking mark {
+  margin-top: 1vw;
+  border-radius: 0.5em;
+  color: var(--ink);
+  font-size: clamp(12px, 1.05vw, 19px);
+}
+.booking form {
+  margin-top: 10vw;
+  width: 58%;
+}
+.booking label {
+  display: block;
+}
+.booking input {
+  width: 62%;
+  color: white;
+  margin-right: 2vw;
+}
+.booking input::placeholder {
+  color: var(--milk);
+  opacity: 0.8;
+}
+.booking form p {
+  margin-top: 1rem;
+}
+.tours-page .onward {
+  border-radius: 0;
+}
+@media (max-width: 760px) {
+  .tours-page .memory {
+    margin-block: 9vw;
+  }
+  .tours-page .memory > div {
+    width: 74%;
+    font-size: clamp(13px, 3.5vw, 18px);
+  }
+  .tours-page .memory small {
+    left: 44%;
+    width: 44vw;
+  }
+  .tours-page .landscape h2 {
+    width: 86%;
+  }
+  .tours-page .craft-panel p {
+    width: 100%;
+  }
+  .tours-page .craft-panel figure:nth-child(3) {
+    position: relative;
+    inset: auto;
+  }
+  .visitors h2 span {
+    margin-left: 2.6em;
+  }
+  .visitors img {
+    width: 54vw;
+  }
+  .safety {
+    display: block;
+    padding: 5vw;
+  }
+  .safety > img:first-child {
+    height: 52vw;
+  }
+  .safety h2 {
+    margin-block: 5vw;
+  }
+  .safety p {
+    width: 100%;
+    font-size: 1rem;
+  }
+  .safety > img:last-child {
+    display: block;
+    position: static;
+    width: 10vw;
+    margin: 2vw 0 0 auto;
+  }
+  .booking form {
+    width: 100%;
+    margin: 7vw auto 3vw;
+  }
+  .booking input {
+    width: 54%;
+  }
+  .booking .pill {
+    padding: 1rem;
+  }
+  .booking mark {
+    margin-top: 3vw;
+  }
+}

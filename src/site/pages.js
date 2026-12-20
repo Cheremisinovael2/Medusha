@@ -54,10 +54,6 @@ const store = `<section class="store"><h1>${pic('catalog')}<span>Каталог<
 <section class="gift"><div><h2>Подарочный набор</h2>От 599 ₽<p>Соберите подарочный набор из 2 видов продуктов для своих близких</p><a class="pill" href="#contacts">Обсудить набор</a></div>${pic('gift', 'Подарочный набор')}</section>`
 const intro = (id, sub, photo, mark) =>
   `<section class="intro"><h1 data-up>${stories[id]} ${icon(mark)}</h1><p data-up>${sub}</p>${pic(photo, stories[id])}</section>`
-const cloud = (title, body, a, b, blue = false) =>
-  `<section class="cloud ${blue ? 'blue' : ''}"><div data-up><h2>${title}</h2><p>${body}</p></div>${pic(a)}${pic(b)}</section>`
-const collage = (text, a, b, c) =>
-  `<section class="collage">${pic(a)}<p data-up>${text}</p>${pic(b)}${pic(c)}</section>`
 const onward = (id, img) =>
   `<section class="onward"><h2>История <span>продолжается</span></h2>${link('catalog', pic('floral') + '<span>Каталог</span>')}${link(id, pic(img) + '<span>' + stories[id] + '</span>')}</section>`
 const meadow = 'assets/meadow.webp',
@@ -190,42 +186,53 @@ const craft = `<div class="craft-page">
     ['honey-detail', 'Надёжно закрываем'],
   ], 'assets/mark.svg', true)}
   <section class="gift yellow">
-    <div><h2>При получении<br>вы держите ${pic('assets/petals.svg')} не товар,<br>а целую историю ${icon('book')}</h2>
+    <div><h2>При получении<span>вы держите ${pic('assets/petals.svg')} не товар,</span><span>а целую историю ${icon('book')}</span></h2>
     <p>В каждой банке сходятся место, сезон и ручная работа семьи: растения вокруг пасеки, дни ухода за пчёлами, рамки с созревшим мёдом, откачка и аккуратная фасовка. Нам важно, чтобы за готовым продуктом всегда можно было увидеть его происхождение — понять, где и как он появился и кто отвечал за него на каждом этапе.</p>
     <a class="pill" href="catalog.html">Перейти в каталог</a></div>
     ${pic('assets/wild.webp','Мёд разнотравье')}
   </section>
   ${onward('tours', harvest)}
 </div>`
-const tours =
-  intro(
-    'tours',
-    'Возможность приехать на пасеку, увидеть ремесло изнутри и попробовать мёд там, где он рождается.',
-    harvest,
-    'hive',
-  ) +
-  cloud(
-    'Знакомство своими глазами',
-    'Пасека для нас — место, которое хочется показать. Поэтому приглашаем познакомиться с «Медушей» там, где всё начинается — среди ульев, трав и лесов Борского района.',
-    meadow,
-    'smoke',
-  ) +
-  collage(
-    'Покажем, как устроена пасека изнутри: познакомим с ульями, расскажем о жизни пчелиной семьи, сезонных работах и пути мёда — от цветущего поля до банки.',
-    'frames',
-    'pour',
-    meadow,
-  ) +
-  cloud(
-    '',
-    'Попробуем мёд вместе и расскажем, как место, сезон и растения влияют на его вкус, аромат и цвет. Это возможность познакомиться с продуктом и с местом, где он рождается.',
-    'perga-origin',
-    'jar',
-  ) +
-  `<section class="visitors"><h2>Фотографии наших<br> посетителей ${pic('assets/heart.svg')}</h2><div>${['tour0', 'tour1', 'tour2', 'tour3'].map((x) => pic(x)).join('')}</div></section>
-<section class="collect yellow">${pic('safety')}<div><h2>Ваша безопасность — самое главное</h2>Перед посещением пасеки мы выдаём защитные костюмы и рассказываем, как вести себя рядом с пчёлами.</div></section>
-<section class="booking"><h2>Экскурсия на пасеку</h2><mark>Обратите внимание. Посещение пасеки возможно с мая по октябрь.</mark><p>Оставьте свой номер телефона для записи на экскурсию</p><form><input type="tel" required placeholder="+7 (___) ___-__-__" aria-label="Ваш телефон" pattern="[+0-9 ()-]{10,20}"><button class="pill">Отправить</button></form>${icon('hive')}</section>` +
-  onward('history', 'couple')
+const tours = `<div class="tours-page">
+  ${intro('tours', 'Возможность приехать на пасеку, увидеть ремесло изнутри и попробовать мёд там, где он рождается.', harvest, 'hive')}
+  <section class="memory landscape">
+    <div data-up>
+      <h2>Знакомство <span>${pic('assets/flower.svg')} своими глазами</span></h2>
+      <p>Пасека для нас — не место, которое хочется прятать за красивой этикеткой. Мы хотим показывать, откуда появляется мёд, как устроена жизнь пчелиной семьи и сколько внимания стоит за каждой банкой. Поэтому приглашаем познакомиться с «Медушей» там, где всё начинается: среди ульев, трав и лесов Борского района.</p>
+      <small>${pic('assets/quote-bee.svg')}Наши ценности</small>
+    </div>
+    ${pic(meadow, 'Ульи на лугу')}${pic('smoke','Дымарь')}
+  </section>
+  ${craftPanel('Покажем, как устроена пасека изнутри: познакомим с ульями, расскажем о жизни пчелиной семьи, сезонных работах и пути мёда — от цветущего поля до банки.', [
+    ['frames', 'Изучение устройства производства'],
+    ['pour', 'Дегустация мёда'],
+    [meadow, 'Прогулка на свежем воздухе'],
+  ], 'media/bee.svg')}
+  ${memory('tasting', 'Попробуем мёд вместе и расскажем, как место, сезон и растения влияют на его вкус, аромат и цвет. Это возможность познакомиться с продуктом не только как со сладостью, но и как с отражением конкретной местности.', 'Дегустация — обязательная часть программы', 'perga-origin', 'jar', pic('assets/mark.svg'))}
+  <section class="visitors">
+    <h2 data-up>Фотографии наших <span>посетителей ${pic('assets/heart.svg')}</span></h2>
+    <div>${['tour0', 'tour1', 'tour2', 'tour3'].map((x) => pic(x)).join('')}</div>
+  </section>
+  <section class="safety">
+    ${pic('safety', 'Гости пасеки в защитных костюмах')}
+    <div><h2 data-up>Ваша безопасность<br>— самое главное</h2>
+      <p>Перед посещением пасеки мы выдаём защитные костюмы и рассказываем, как вести себя рядом с пчёлами, чтобы снизить риск укусов.</p>
+      <p>На случай острой аллергической реакции у нас есть необходимое средство для экстренной помощи, однако посетителям с известной аллергией на укусы пчёл важно заранее сообщить об этом.</p>
+    </div>
+    ${icon('bee')}
+  </section>
+  <section class="booking">
+    <h2 data-up>Экскурсия на пасеку</h2>
+    <mark>! Обратите внимание. Посещение пасеки происходит в период с мая по октябрь.</mark>
+    <form>
+      <label for="tour-phone">Оставьте свой номер телефона для записи на экскурсию*</label>
+      <input id="tour-phone" type="tel" autocomplete="tel" required placeholder="+7 (___) ___-__-__" pattern="[+0-9 ()\\-]{10,20}">
+      <button class="pill">Отправить</button>
+    </form>
+    ${icon('hive')}
+  </section>
+  ${onward('history', 'couple')}
+</div>`
 module.exports = (source) => {
   const footer = source
     .match(/<footer[\s\S]*?<\/dialog>/)[0]
