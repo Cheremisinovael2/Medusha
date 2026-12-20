@@ -1,12 +1,29 @@
 const select = selector => document.querySelector(selector);
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-const loader = createLoader(select('.medusha'));
-const resources = [document.fonts.ready, ...Array.from(document.querySelectorAll('header img'), img => img.decode())];
-const ready = Promise.race([Promise.allSettled(resources), new Promise(resolve => setTimeout(resolve, 8000))]);
-let completed = 0;
-resources.forEach(task => task.catch(() => {}).then(() => loader.progress(++completed/resources.length)));
-ready.then(() => loader.waitFor([])).then(() => {
-  document.body.classList.remove('loading');
+const root = select('.medusha');
+const loader = createLoader(root);
+const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
+
+async function openHome() {
+  const critical = document.querySelectorAll('img[data-critical]');
+  const resources = [
+    document.fonts.ready,
+    ...Array.from(critical, image => image.decode())
+  ];
+  // The bee starts at 820 ms and reaches full opacity at 1920 ms.
+  if (!reduced.matches) resources.push(delay(2800));
+
+  let timeout;
+  const deadline = new Promise((_, reject) => {
+    timeout = setTimeout(() => reject(new Error('Загрузка заняла больше 8 секунд')), 8000);
+  });
+  try {
+    await loader.waitFor(resources.map(task => Promise.race([task, deadline])));
+  } finally {
+    clearTimeout(timeout);
+    root.hidden = true;
+    document.body.classList.remove('loading');
+  }
   const reveal = new IntersectionObserver(entries => {
     for (const entry of entries) {
       if (!entry.isIntersecting) continue;
@@ -15,7 +32,8 @@ ready.then(() => loader.waitFor([])).then(() => {
     }
   }, {threshold:0.08});
   document.querySelectorAll('[data-up]').forEach(node => reveal.observe(node));
-});
+}
+openHome();
 
 const vision = select('#vision');
 const topics = [...document.querySelectorAll('.slides article')];
