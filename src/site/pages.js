@@ -26,21 +26,29 @@ const cards = (items) => items.map(card).join('')
 const accordion = (q, a) =>
   `<details name="answer"><summary>${q}</summary><p>${a}</p></details>`
 function product(p) {
-  const photos = [p.id, p.id + '-origin', p.id + '-pick']
+  const galleries = {
+    gold: ['gold-light', 'gold-table'],
+    floral: ['beekeeper', 'assets/meadow.webp'],
+    wild: ['catalog', 'assets/wild.webp'],
+    perga: ['perga-origin', 'perga-pick'],
+    propolis: ['bees', 'propolis-pick'],
+    comb: ['comb-pick', 'bees'],
+  }
+  const photos = [p.id, ...galleries[p.id]]
   return `<section class="product"><div class="gallery">
  <button class="next" aria-label="Следующее фото">${pic(p.id, p.title)}</button>
  <div>${photos.map((src, i) => `<button aria-label="Фото ${i + 1}" aria-pressed="${!i}">${pic(src)}</button>`).join('')}</div></div>
- <div class="info"><h1 data-up>${p.title}</h1><b>${p.price} ₽</b><p>${p.description}</p>
+ <div class="info" data-product="${p.id}"><h1 data-up>${p.title}</h1><b>${p.price} ₽</b><p>${p.description}</p>
  <div>Вес <span>${p.weight}</span></div>
  <div>Количество <span><button aria-label="Уменьшить">−</button><output>1</output><button aria-label="Увеличить">+</button></span></div>
  <button class="pill add" data-id="${p.id}">Добавить в корзину</button><small>! Доставка в течение 1–3 дней</small>
  ${accordion('Пищевая ценность продукта', 'Данные для конкретной партии уточняйте по маркировке на упаковке.')}
- <section data-up><h2>${p.origin}</h2>${pic(photos[1])}<p>${p.place}</p></section>
- <section data-up><h2>Ручная сборка</h2><p>${p.harvest}</p>${pic(photos[2])}</section>
+ <section data-up><h2>${p.origin}</h2>${pic(p.id === 'propolis' ? 'bees' : p.id + '-origin', p.origin)}<p>${p.place}</p></section>
+ <section data-up><h2>Ручная сборка</h2><p>${p.harvest}</p>${pic(p.id + '-pick', 'Ручная сборка')}</section>
  <h2>Часто задаваемые<br> вопросы ${pic('assets/loop.svg')}</h2>${p.questions.map(([q, a]) => accordion(q, a)).join('')}</div></section>
  <section class="related"><h2>Угоститесь другими товарами</h2><div>${cards(products.filter((x) => x !== p).slice(0, 4))}</div></section>`
 }
-const store = `<section class="store"><h1 aria-label="Каталог">${pic('catalog', 'Каталог')}</h1><h2 data-up>То, что вы любите ${pic('assets/heart.svg')}</h2><div class="shelf">${cards(products)}${icon('teapot')}${icon('mug')}${icon('hive')}</div></section>
+const store = `<section class="store"><h1>${pic('catalog')}<span>Каталог</span></h1><h2 data-up>То, что вы любите ${pic('assets/heart.svg')}</h2><div class="shelf">${cards(products)}${icon('teapot')}${icon('mug')}${icon('hive')}</div></section>
 <section class="gift"><div><h2>Подарочный набор</h2>От 599 ₽<p>Соберите подарочный набор из 2 видов продуктов для своих близких</p><a class="pill" href="#contacts">Обсудить набор</a></div>${pic('gift', 'Подарочный набор')}</section>`
 const intro = (id, sub, photo, mark) =>
   `<section class="intro"><h1 data-up>${stories[id]} ${icon(mark)}</h1><p data-up>${sub}</p>${pic(photo, stories[id])}</section>`
@@ -49,7 +57,7 @@ const cloud = (title, body, a, b, blue = false) =>
 const collage = (text, a, b, c) =>
   `<section class="collage">${pic(a)}<p data-up>${text}</p>${pic(b)}${pic(c)}</section>`
 const onward = (id, img) =>
-  `<section class="onward"><h2>История<br>${icon('book')} продолжается</h2>${link('catalog', pic('assets/floral.webp') + '<span>Каталог</span>')}${link(id, pic(img) + '<span>' + stories[id] + '</span>')}</section>`
+  `<section class="onward"><h2>История<br>${icon('book')} продолжается</h2>${link('catalog', pic('floral') + '<span>Каталог</span>')}${link(id, pic(img) + '<span>' + stories[id] + '</span>')}</section>`
 const meadow = 'assets/meadow.webp',
   worker = 'assets/natalia.webp',
   harvest = 'assets/harvest.webp'
@@ -81,7 +89,7 @@ const history =
     'heritage',
     'Для нас пасека — больше, чем семейное дело. Это история, которая началась с любви к своему труду и продолжается благодаря заботе друг о друге. Мы бережно сохраняем опыт старших, передаём знания следующим поколениям и верим, что самое ценное рождается там, где в каждое дело вкладывают душу.',
     'Наши ценности',
-    worker,
+    'comb-pick',
     meadow,
     '',
   ) +
@@ -102,8 +110,8 @@ const history =
     'founder',
     '«Когда я начинал заниматься пчёлами, то и не думал, что однажды это станет делом всей нашей семьи. Просто любил природу, любил работать своими руками и видеть результат своего труда».',
     'Юрий, основатель семейного дела',
-    harvest,
-    worker,
+    'opening',
+    'comb-pick',
     pic('assets/mark.svg'),
   ) +
   '<section class="milestone" data-year="2014"><small>2014</small><h2 data-up>2014</h2></section>' +
@@ -116,7 +124,7 @@ const history =
   ) +
   milestone(
     'Сегодня',
-    'today',
+    'smoke',
     'tour2',
     '10 ульев, Борский лес, Нижегородская область. Название нашлось само — оно уже было. То самое слово из детства, из дедовского погреба. «Медуша» — так называли место где хранился мёд. Мы продолжаем держать слово и сохранять традицию',
     pic('comb-origin'),
@@ -153,8 +161,8 @@ const craft =
   cloud(
     '',
     '«Для нас ручная работа — не декоративная деталь ремесла, а способ оставаться рядом с продуктом на каждом этапе».',
-    harvest,
-    worker,
+    'opening',
+    'comb-pick',
     true,
   ) +
   `<section class="collect">${pic('bees')}<div><h2>Сбор мёда из сот</h2>Мы вручную снимаем запечатанные рамки и откачиваем зрелый мёд в медогонке.</div></section>` +
@@ -177,7 +185,7 @@ const tours =
     'Знакомство своими глазами',
     'Пасека для нас — место, которое хочется показать. Поэтому приглашаем познакомиться с «Медушей» там, где всё начинается — среди ульев, трав и лесов Борского района.',
     meadow,
-    'today',
+    'smoke',
   ) +
   collage(
     'Покажем, как устроена пасека изнутри: познакомим с ульями, расскажем о жизни пчелиной семьи, сезонных работах и пути мёда — от цветущего поля до банки.',
@@ -194,7 +202,7 @@ const tours =
   `<section class="visitors"><h2>Фотографии наших<br> посетителей ${pic('assets/heart.svg')}</h2><div>${['tour0', 'tour1', 'tour2', meadow].map((x) => pic(x)).join('')}</div></section>
 <section class="collect yellow">${pic('safety')}<div><h2>Ваша безопасность — самое главное</h2>Перед посещением пасеки мы выдаём защитные костюмы и рассказываем, как вести себя рядом с пчёлами.</div></section>
 <section class="booking"><h2>Экскурсия на пасеку</h2><mark>Обратите внимание. Посещение пасеки возможно с мая по октябрь.</mark><p>Оставьте свой номер телефона для записи на экскурсию</p><form><input type="tel" required placeholder="+7 (___) ___-__-__" aria-label="Ваш телефон" pattern="[+0-9 ()-]{10,20}"><button class="pill">Отправить</button></form>${icon('hive')}</section>` +
-  onward('history', 'family')
+  onward('history', 'couple')
 module.exports = (source) => {
   const footer = source
     .match(/<footer[\s\S]*?<\/dialog>/)[0]
@@ -213,6 +221,7 @@ module.exports = (source) => {
     .replace('<body', '<link rel="stylesheet" href="site.css"><body')
     .replace(/<nav>[\s\S]*?<\/nav>/, nav)
     .replace(/<footer[\s\S]*?<\/dialog>/, footer)
+    .replace('assets/floral.webp', 'media/floral.webp')
     .replace('#catalog', 'catalog.html')
     .replace('#craft', 'craft.html')
     .replace('#vision', 'history.html')
