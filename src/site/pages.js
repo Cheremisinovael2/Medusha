@@ -35,6 +35,8 @@ function product(p) {
     comb: ['comb-pick', 'bees'],
   }
   const photos = [p.id, ...galleries[p.id]]
+  const origin = { propolis: 'bees', floral: 'flower' }[p.id] || p.id + '-origin'
+  const harvestPhoto = p.id === 'floral' ? 'berry' : p.id + '-pick'
   return `<section class="product"><div class="gallery">
  <button class="next" aria-label="Следующее фото">${pic(p.id, p.title)}</button>
  <div>${photos.map((src, i) => `<button aria-label="Фото ${i + 1}" aria-pressed="${!i}">${pic(src)}</button>`).join('')}</div></div>
@@ -43,8 +45,8 @@ function product(p) {
  <div>Количество <span><button aria-label="Уменьшить">−</button><output>1</output><button aria-label="Увеличить">+</button></span></div>
  <button class="pill add" data-id="${p.id}">Добавить в корзину</button><small>! Доставка в течение 1–3 дней</small>
  ${accordion('Пищевая ценность продукта', 'Данные для конкретной партии уточняйте по маркировке на упаковке.')}
- <section data-up><h2>${p.origin}</h2>${pic(p.id === 'propolis' ? 'bees' : p.id + '-origin', p.origin)}<p>${p.place}</p></section>
- <section data-up><h2>Ручная сборка</h2><p>${p.harvest}</p>${pic(p.id + '-pick', 'Ручная сборка')}</section>
+ <section data-up><h2>${p.origin}</h2>${pic(origin, p.origin)}<p>${p.place}</p></section>
+ <section data-up><h2>Ручная сборка</h2><p>${p.harvest}</p>${pic(harvestPhoto, 'Ручная сборка')}</section>
  <h2>Часто задаваемые<br> вопросы ${pic('assets/loop.svg')}</h2>${p.questions.map(([q, a]) => accordion(q, a)).join('')}</div></section>
  <section class="related"><h2>Угоститесь другими товарами</h2><div>${cards(products.filter((x) => x !== p).slice(0, 4))}</div></section>`
 }
@@ -103,7 +105,7 @@ const history =
   milestone(
     '1980',
     'old',
-    meadow,
+    'laundry',
     'Многое забылось со временем. Как именно открывали улей, что говорил дед, какие слова использовал. Но ощущения остались — тепло летнего дня, запах воска, гул который успокаивает, а не пугает. Это не забывается.',
   ) +
   memory(
@@ -118,16 +120,16 @@ const history =
   milestone(
     '2020',
     meadow,
-    'assets/tea.webp',
+    'tubs',
     'Пасека разрослась. Мёд из разнотравья, золотарника, соты, перга, прополис.',
     '<p>Появляются постоянные покупатели, которые знают, откуда продукт.</p>',
   ) +
   milestone(
     'Сегодня',
     'smoke',
-    'tour2',
+    'hives',
     '10 ульев, Борский лес, Нижегородская область. Название нашлось само — оно уже было. То самое слово из детства, из дедовского погреба. «Медуша» — так называли место где хранился мёд. Мы продолжаем держать слово и сохранять традицию',
-    pic('comb-origin'),
+    pic('honey-sun'),
   ) +
   memory(
     'family',
@@ -155,7 +157,7 @@ const craft =
     'У каждой партии мёда свой вкус. Он зависит от того, какие растения цвели вокруг пасеки и какой была погода во время сбора.',
     'flower',
     'berry',
-    'gold-origin',
+    'wild-pick',
   ) +
   `<section class="manual"><h2>Минимум между<br>сотой и банкой ${pic('assets/heart.svg')}</h2><div>Мы следим за состоянием ульев, готовим семьи к медосбору и зимовке. Когда мёд созревает, пчёлы закрывают ячейки тонким слоем воска.${pic('perga-origin')}</div>${pic('smoke')}</section>` +
   cloud(
@@ -168,9 +170,9 @@ const craft =
   `<section class="collect">${pic('bees')}<div><h2>Сбор мёда из сот</h2>Мы вручную снимаем запечатанные рамки и откачиваем зрелый мёд в медогонке.</div></section>` +
   collage(
     'После откачки даём мёду отстояться и фасуем его в стеклянные банки. Так сохраняются аромат и характер каждого сбора.',
-    'assets/tea.webp',
-    'pour',
-    'comb-origin',
+    'tubs',
+    'extractor',
+    'honey-detail',
   ).replace('collage', 'collage light') +
   `<section class="gift yellow"><div><h2>При получении вы держите не товар, а целую историю</h2><p>От первого цветения на лугу до последней капли в банке.</p><a class="pill" href="catalog.html">Перейти в каталог</a></div>${pic('assets/wild.webp')}</section>` +
   onward('tours', harvest)
@@ -189,17 +191,17 @@ const tours =
   ) +
   collage(
     'Покажем, как устроена пасека изнутри: познакомим с ульями, расскажем о жизни пчелиной семьи, сезонных работах и пути мёда — от цветущего поля до банки.',
-    'bees',
+    'frames',
     'pour',
     meadow,
   ) +
   cloud(
     '',
     'Попробуем мёд вместе и расскажем, как место, сезон и растения влияют на его вкус, аромат и цвет. Это возможность познакомиться с продуктом и с местом, где он рождается.',
-    'bees',
-    'gold',
+    'perga-origin',
+    'jar',
   ) +
-  `<section class="visitors"><h2>Фотографии наших<br> посетителей ${pic('assets/heart.svg')}</h2><div>${['tour0', 'tour1', 'tour2', meadow].map((x) => pic(x)).join('')}</div></section>
+  `<section class="visitors"><h2>Фотографии наших<br> посетителей ${pic('assets/heart.svg')}</h2><div>${['tour0', 'tour1', 'tour2', 'tour3'].map((x) => pic(x)).join('')}</div></section>
 <section class="collect yellow">${pic('safety')}<div><h2>Ваша безопасность — самое главное</h2>Перед посещением пасеки мы выдаём защитные костюмы и рассказываем, как вести себя рядом с пчёлами.</div></section>
 <section class="booking"><h2>Экскурсия на пасеку</h2><mark>Обратите внимание. Посещение пасеки возможно с мая по октябрь.</mark><p>Оставьте свой номер телефона для записи на экскурсию</p><form><input type="tel" required placeholder="+7 (___) ___-__-__" aria-label="Ваш телефон" pattern="[+0-9 ()-]{10,20}"><button class="pill">Отправить</button></form>${icon('hive')}</section>` +
   onward('history', 'couple')

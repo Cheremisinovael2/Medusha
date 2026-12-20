@@ -1335,11 +1335,11 @@ nav .more .wing {
   background: url(assets/arrow.svg) center / 70% no-repeat;
   filter: drop-shadow(0 0 3px white);
 }
-.info:is([data-product='perga'], [data-product='propolis']) section:first-of-type img {
+.info:not([data-product='wild']) section:first-of-type img {
   aspect-ratio: 1;
   mask: url(assets/clover-mask.svg) center / contain no-repeat;
 }
-.info:not([data-product='wild'], [data-product='floral']) section + section img {
+.info section + section img {
   aspect-ratio: 100 / 124;
   mask: url(assets/clover-mask.svg) center / 100% 100% no-repeat;
 }
