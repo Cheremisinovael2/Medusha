@@ -114,7 +114,6 @@
   }
   function setupPhone(form) {
     const input = form.querySelector('input')
-    const status = form.querySelector('[role="status"]')
     const digits = (text) => text.replace(/\D/g, '')
     const format = (number) => {
       if (!number) return ''
@@ -147,7 +146,6 @@
       input.setCustomValidity(
         number.length && number.length < 10 ? 'Введите номер полностью' : '',
       )
-      status.textContent = ''
     }
 
     input.addEventListener('beforeinput', (event) => {
@@ -186,8 +184,8 @@
     })
     form.addEventListener('submit', (event) => {
       event.preventDefault()
-      status.textContent =
-        'Заявка не отправлена. Онлайн-запись пока не подключена.'
+      $('#tour-confirmation').showModal()
+      form.reset()
     })
   }
   document.querySelectorAll('.tour-request').forEach(setupPhone)

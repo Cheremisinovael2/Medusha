@@ -200,7 +200,6 @@ const tourRequest = id => `
       placeholder="+7 (___) ___-__-__" pattern="[+]7 [(][0-9]{3}[)] [0-9]{3}-[0-9]{2}-[0-9]{2}"
       title="Введите номер в формате +7 (999) 999-99-99">
     <button class="pill">Отправить</button>
-    <output role="status"></output>
   </form>`
 
 const tours = `<div class="tours-page">
@@ -248,7 +247,17 @@ module.exports = (source) => {
       tourRequest('footer-phone') + '<div>' + catalog + links + '</div>',
     )
     .replace('href="#catalog"', 'href="catalog.html"')
-  const scripts = `<script type="application/json" id="items">${JSON.stringify(products.map(({ id, title, price, weight }) => ({ id, title, price, weight })))}</script><script src="shop.js"></script>`
+    .replace(
+      '<img src="assets/vk.webp" alt="ВКонтакте">',
+      '<a href="https://vk.ru/club240701596" target="_blank" rel="noopener noreferrer" aria-label="Медуша во ВКонтакте"><img src="assets/vk.webp" alt=""></a>',
+    )
+  const confirmation = `<dialog id="tour-confirmation" aria-labelledby="tour-thanks" aria-describedby="tour-mode">
+    ${icon('bee')}
+    <p id="tour-thanks">Спасибо за заявку. Совсем скоро мы свяжемся с вами</p>
+    <p id="tour-mode">Тестовый режим. Номер не отправлен.</p>
+    <form method="dialog"><button class="pill" autofocus>Закрыть</button></form>
+  </dialog>`
+  const scripts = `${confirmation}<script type="application/json" id="items">${JSON.stringify(products.map(({ id, title, price, weight }) => ({ id, title, price, weight })))}</script><script src="shop.js"></script>`
   const faq = source.match(/<section id="faq"[\s\S]*?<\/section>/)[0]
   function page(title, body) {
     return `<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title} — Медуша</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="site.css"><body class="inside">${nav}<main>${body}</main>${footer}${scripts}</body></html>`
