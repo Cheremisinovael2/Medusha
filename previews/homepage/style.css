@@ -54,7 +54,13 @@ figcaption{font-size:2.22vw;margin:.9vw 0}
 .slides article[aria-hidden=true]{opacity:0;translate:0 18px;visibility:hidden;transition:opacity .25s,visibility 0s .25s}
 .slides p{max-width:29rem;margin-top:1rem}
 .clover{width:min(33.512vw,82.6svh);aspect-ratio:1;justify-self:center;clip-path:url(#leaf);overflow:hidden}
-.clover img{height:100%;object-position:center 96%;}
+.clover{display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);isolation:isolate}
+.clover img{grid-area:1/1;height:100%;object-fit:cover;opacity:1;z-index:1;transition:opacity .4s var(--ease)}
+.clover img:first-child{object-position:center 96%}
+.clover img:nth-child(2){object-position:center 42%}
+.clover img:nth-child(4){object-position:center 32%}
+.clover img[aria-hidden=true]{opacity:0;z-index:0}
+@media(prefers-reduced-motion:reduce){.clover img{transition:none}}
 .quote{height:58.65vw;background:url(assets/cloud.svg) center/59.4% 100% no-repeat;margin:4vw 0 9vw}
 .quote>*{position:absolute}
 blockquote{left:25.4%;width:49.2%;top:38.7%;font-size:2.22vw;text-align:center}

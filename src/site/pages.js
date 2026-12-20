@@ -1,4 +1,21 @@
 const products = require('./products')
+
+// Keep prepositions and short conjunctions with the next word. Apply only to
+// visible copy so attributes, inline SVG and basket data keep their syntax.
+const preposition = /(?<![\p{L}\p{N}-])(без|близ|в|вблизи|ввиду|вдоль|взамен|вместо|вне|внутри|во|возле|вокруг|вопреки|вслед|для|до|за|из|из-за|из-под|к|ко|кроме|меж|между|мимо|на|над|надо|накануне|наперекор|наподобие|напротив|насчёт|невзирая на|несмотря на|о|об|обо|около|от|ото|перед|передо|по|под|подо|позади|помимо|поперёк|после|посреди|при|про|против|ради|с|сверх|сквозь|со|среди|у|через|чрез|и|а|но|да|не|ни)[ \t\r\n]+(?=[\p{L}\p{N}«„“])/giu
+const keepWithNextWord = (text) => text.replace(preposition, '$1\u00a0')
+
+function polishTypography(html) {
+  const markup = /<!--[\s\S]*?-->|<(script|style|svg|title)\b[^>]*>[\s\S]*?<\/\1\s*>|<(?:[^<>"']|"[^"]*"|'[^']*')+>/gi
+  let end = 0
+  let result = ''
+  for (const tag of html.matchAll(markup)) {
+    result += keepWithNextWord(html.slice(end, tag.index)) + tag[0]
+    end = tag.index + tag[0].length
+  }
+  return result + keepWithNextWord(html.slice(end))
+}
+
 const link = (id, text) => `<a href="${id}.html">${text}</a>`
 const pic = (name, alt = '') =>
   `<img src="${name.includes('/') ? name : 'media/' + name + '.webp'}" alt="${alt}">`
@@ -268,7 +285,7 @@ module.exports = (source) => {
   </dialog>`
   const messages = confirmation('tour', 'Спасибо за заявку. Совсем скоро мы свяжемся с вами', 'Номер не отправлен.') +
     confirmation('order', 'Благодарим за оформление заказа. В ближайшее время мы свяжемся с вами, чтобы его подтвердить', 'Заказ не отправлен.')
-  const scripts = `${messages}<script type="application/json" id="items">${JSON.stringify(products.map(({ id, title, price, weight }) => ({ id, title, price, weight })))}</script><script src="shop.js"></script>`
+  const scripts = `${messages}<script type="application/json" id="items">${JSON.stringify(products.map(({ id, title, price, weight }) => ({ id, title: keepWithNextWord(title), price, weight })))}</script><script src="shop.js"></script>`
   const faq = source.match(/<section id="faq"[\s\S]*?<\/section>/)[0]
   function page(title, body) {
     return `<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title} — Медуша</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="site.css"><body class="inside">${nav}<main>${body}</main>${footer}${scripts}</body></html>`
@@ -291,5 +308,7 @@ module.exports = (source) => {
   for (const [id, body] of Object.entries({ history, craft, tours }))
     pages[id] = page(stories[id], body)
   for (const p of products) pages[p.id] = page(p.title, product(p))
-  return pages
+  return Object.fromEntries(
+    Object.entries(pages).map(([name, html]) => [name, polishTypography(html)]),
+  )
 }

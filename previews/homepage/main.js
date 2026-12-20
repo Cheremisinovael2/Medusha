@@ -36,7 +36,9 @@ async function openHome() {
 openHome();
 
 const vision = select('#vision');
-const topics = [...document.querySelectorAll('.slides article')];
+const topics = [...vision.querySelectorAll('.slides article')];
+const photos = [...vision.querySelectorAll('.clover img')];
+const pin = vision.querySelector('.pin');
 const mask = select('#leaf path');
 let rotation = 0;
 let frame;
@@ -55,11 +57,12 @@ function rotateMask(target) {
 let current = -1;
 function updateVision() {
   const box = vision.getBoundingClientRect();
-  const travel = box.height - select('.pin').offsetHeight;
-  const step = Math.max(0, Math.min(3, Math.floor(-box.top/travel*4)));
+  const travel = Math.max(1, box.height - pin.offsetHeight);
+  const step = Math.max(0, Math.min(topics.length - 1, Math.floor(-box.top / travel * topics.length)));
   if (step === current) return;
   current = step;
   topics.forEach((topic,index) => topic.setAttribute('aria-hidden',index !== step));
+  photos.forEach((photo, index) => photo.setAttribute('aria-hidden', index !== step));
   rotateMask(step * 90);
 }
 addEventListener('scroll',updateVision,{passive:true});
