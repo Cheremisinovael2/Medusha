@@ -1,15 +1,59 @@
 const HtmlWebpackPlugin = require('html-webpack-plugin')
-
-function createPages(template, filename, chunks) {
-  return new HtmlWebpackPlugin({
-    template: template,
-    filename: filename,
-    chunks: chunks
-  })
-}
-
-const htmlPages = [
-  createPages('./src/index.html', './index.html', ['index']),
+const fs = require('fs')
+const path = require('path')
+const root = path.resolve(__dirname, '..')
+const preview = path.join(root, 'previews/homepage')
+const site = path.join(root, 'src/site')
+module.exports = [
+  new HtmlWebpackPlugin({
+    template: './src/index.html',
+    filename: 'legacy.html',
+    chunks: ['index'],
+  }),
+  {
+    apply(compiler) {
+      compiler.hooks.thisCompilation.tap('Medusha', (compilation) => {
+        compilation.hooks.processAssets.tap(
+          {
+            name: 'Medusha',
+            stage: compiler.webpack.Compilation.PROCESS_ASSETS_STAGE_ADDITIONAL,
+          },
+          () => {
+            const emit = (name, data) =>
+              compilation.emitAsset(
+                name,
+                new compiler.webpack.sources.RawSource(data),
+              )
+            function copy(dir, name) {
+              const input = path.join(dir, name)
+              if (fs.statSync(input).isDirectory()) {
+                compilation.contextDependencies.add(input)
+                for (const file of fs.readdirSync(input))
+                  copy(dir, name + '/' + file)
+              } else {
+                compilation.fileDependencies.add(input)
+                emit(name, fs.readFileSync(input))
+              }
+            }
+            for (const name of fs.readdirSync(preview))
+              if (name !== 'index.html') copy(preview, name)
+            for (const name of ['media', 'site.css', 'shop.js'])
+              copy(site, name)
+            const template = path.join(preview, 'index.html')
+            compilation.fileDependencies.add(template)
+            for (const file of ['products.js', 'pages.js']) {
+              const source = path.join(site, file)
+              compilation.fileDependencies.add(source)
+              delete require.cache[source]
+            }
+            const pages = require('../src/site/pages')(
+              fs.readFileSync(template, 'utf8'),
+            )
+            for (const [name, html] of Object.entries(pages))
+              emit(name + '.html', html)
+          },
+        )
+      })
+    },
+  },
 ]
-
-module.exports = htmlPages

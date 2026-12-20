@@ -1,0 +1,212 @@
+const products = require('./products')
+const link = (id, text) => `<a href="${id}.html">${text}</a>`
+const pic = (name, alt = '') =>
+  `<img src="${name.includes('/') ? name : 'media/' + name + '.webp'}" alt="${alt}">`
+const icon = (name) => pic('media/' + name + '.svg')
+const stories = { history: 'История', craft: 'Ремесло', tours: 'Экскурсии' }
+const links = Object.entries(stories)
+  .map(([id, title]) => link(id, title))
+  .join('')
+const catalog = link('catalog', 'Каталог')
+const contacts = '<a href="#contacts">Контакты</a>'
+const nav = `<nav aria-label="Основное меню">${link('index', pic('assets/mark.svg', 'Медуша'))}
+${catalog}<details class="more"><summary>Больше, чем мёд<img class="wing" src="assets/bee.svg" alt=""></summary><div>${Object.entries(
+  stories,
+)
+  .map(([id, name], i) => link(id, name + icon(['book', 'cutlery', 'hive'][i])))
+  .join('')}</div></details>${contacts}
+<button id="cart" aria-label="Корзина">${icon('basket')}</button><button class="burger" aria-label="Меню" aria-expanded="false">☰</button>
+<aside hidden><button aria-label="Закрыть меню">×</button><strong>Меню ${icon('bee')}</strong>${catalog}${links}${contacts}</aside></nav>`
+const card = (p) =>
+  link(
+    p.id,
+    `${pic(p.id, p.title)}<h3>${p.title}</h3>От ${p.price === 299 ? 250 : p.price} ₽`,
+  )
+const cards = (items) => items.map(card).join('')
+const accordion = (q, a) =>
+  `<details name="answer"><summary>${q}</summary><p>${a}</p></details>`
+function product(p) {
+  const photos = [p.id, p.id + '-origin', p.id + '-pick']
+  return `<section class="product"><div class="gallery">
+ <button class="next" aria-label="Следующее фото">${pic(p.id, p.title)}</button>
+ <div>${photos.map((src, i) => `<button aria-label="Фото ${i + 1}" aria-pressed="${!i}">${pic(src)}</button>`).join('')}</div></div>
+ <div class="info"><h1 data-up>${p.title}</h1><b>${p.price} ₽</b><p>${p.description}</p>
+ <div>Вес <span>${p.weight}</span></div>
+ <div>Количество <span><button aria-label="Уменьшить">−</button><output>1</output><button aria-label="Увеличить">+</button></span></div>
+ <button class="pill add" data-id="${p.id}">Добавить в корзину</button><small>! Доставка в течение 1–3 дней</small>
+ ${accordion('Пищевая ценность продукта', 'Данные для конкретной партии уточняйте по маркировке на упаковке.')}
+ <section data-up><h2>${p.origin}</h2>${pic(photos[1])}<p>${p.place}</p></section>
+ <section data-up><h2>Ручная сборка</h2><p>${p.harvest}</p>${pic(photos[2])}</section>
+ <h2>Часто задаваемые<br> вопросы ${pic('assets/loop.svg')}</h2>${p.questions.map(([q, a]) => accordion(q, a)).join('')}</div></section>
+ <section class="related"><h2>Угоститесь другими товарами</h2><div>${cards(products.filter((x) => x !== p).slice(0, 4))}</div></section>`
+}
+const store = `<section class="store"><h1 aria-label="Каталог">${pic('catalog', 'Каталог')}</h1><h2 data-up>То, что вы любите ${pic('assets/heart.svg')}</h2><div class="shelf">${cards(products)}${icon('teapot')}${icon('mug')}${icon('hive')}</div></section>
+<section class="gift"><div><h2>Подарочный набор</h2>От 599 ₽<p>Соберите подарочный набор из 2 видов продуктов для своих близких</p><a class="pill" href="#contacts">Обсудить набор</a></div>${pic('gift', 'Подарочный набор')}</section>`
+const intro = (id, sub, photo, mark) =>
+  `<section class="intro"><h1 data-up>${stories[id]} ${icon(mark)}</h1><p data-up>${sub}</p>${pic(photo, stories[id])}</section>`
+const cloud = (title, body, a, b, blue = false) =>
+  `<section class="cloud ${blue ? 'blue' : ''}"><div data-up><h2>${title}</h2><p>${body}</p></div>${pic(a)}${pic(b)}</section>`
+const collage = (text, a, b, c) =>
+  `<section class="collage">${pic(a)}<p data-up>${text}</p>${pic(b)}${pic(c)}</section>`
+const onward = (id, img) =>
+  `<section class="onward"><h2>История<br>${icon('book')} продолжается</h2>${link('catalog', pic('assets/floral.webp') + '<span>Каталог</span>')}${link(id, pic(img) + '<span>' + stories[id] + '</span>')}</section>`
+const year = (num, photo, small, text) =>
+  `<section class="year"><div>${pic(small)}<p>${text}</p></div><h2 data-up>${num}</h2>${pic(photo)}</section>`
+const meadow = 'assets/meadow.webp',
+  worker = 'assets/natalia.webp',
+  harvest = 'assets/harvest.webp'
+const history =
+  intro(
+    'history',
+    'Семейное дело, которое выросло из любви к пасеке, месту и желания делиться этим дальше.',
+    'family',
+    'book',
+  ) +
+  cloud(
+    'Семья и преемственность',
+    'Для нас пчеловодство — семейное дело, которое хочется сохранить и передать дальше. Мы постепенно развиваем пасеку, накапливаем знания и бережём традиционные способы работы.',
+    worker,
+    meadow,
+  ) +
+  year(
+    '1970',
+    'home',
+    'archive',
+    'Деревня Лихачёво, Борский район Нижегородской области. Здесь начинается история нашей семейной пасеки.',
+  ) +
+  year(
+    '1980',
+    'old',
+    meadow,
+    'Каждое лето — к деду. Там были пчёлы, был старый погреб, где хранили мёд. В семье его так и называли — медуша.',
+  ) +
+  cloud(
+    '',
+    '«Запах воска и дерева, тишина и гул улья — это осталось на всю жизнь».',
+    harvest,
+    worker,
+    true,
+  ) +
+  year(
+    '2014',
+    'assets/house.webp',
+    'family',
+    'В нашей семье знания о пчёлах передаются от поколения к поколению.',
+  ) +
+  year(
+    '2020',
+    meadow,
+    'assets/tea.webp',
+    'Каждый сезон на пасеке начинается с заботы о пчелиных семьях.',
+  ) +
+  year(
+    'Сегодня',
+    'today',
+    'tour2',
+    'Мы сами работаем с пчёлами, собираем мёд, следим за каждым этапом производства.',
+  ) +
+  cloud(
+    '',
+    '«Мы заботимся о производстве, чтобы создавать для вас самый шелковистый и чистый мёд с пасеки, потому что мы потребители того, что производим».',
+    worker,
+    meadow,
+  ) +
+  onward('craft', 'craft')
+const craft =
+  intro(
+    'craft',
+    'О том, как мы заботимся о пчёлах, собираем мёд и сохраняем качество натурального продукта.',
+    'craft',
+    'cutlery',
+  ) +
+  cloud(
+    'Место, которое становится вкусом',
+    'Наша пасека находится в Лихачёве, в окружении лугов, полей и смешанных лесов. Пчёлы собирают нектар с липы, ивы, клёна и лугового разнотравья.',
+    worker,
+    meadow,
+  ) +
+  collage(
+    'У каждой партии мёда свой вкус. Он зависит от того, какие растения цвели вокруг пасеки и какой была погода во время сбора.',
+    'flower',
+    'berry',
+    'gold-origin',
+  ) +
+  `<section class="manual"><h2>Минимум между<br>сотой и банкой ${pic('assets/heart.svg')}</h2><div>Мы следим за состоянием ульев, готовим семьи к медосбору и зимовке. Когда мёд созревает, пчёлы закрывают ячейки тонким слоем воска.${pic('perga-origin')}</div>${pic('smoke')}</section>` +
+  cloud(
+    '',
+    '«Для нас ручная работа — не декоративная деталь ремесла, а способ оставаться рядом с продуктом на каждом этапе».',
+    harvest,
+    worker,
+    true,
+  ) +
+  `<section class="collect">${pic('bees')}<div><h2>Сбор мёда из сот</h2>Мы вручную снимаем запечатанные рамки и откачиваем зрелый мёд в медогонке.</div></section>` +
+  collage(
+    'После откачки даём мёду отстояться и фасуем его в стеклянные банки. Так сохраняются аромат и характер каждого сбора.',
+    'assets/tea.webp',
+    'pour',
+    'comb-origin',
+  ).replace('collage', 'collage light') +
+  `<section class="gift yellow"><div><h2>При получении вы держите не товар, а целую историю</h2><p>От первого цветения на лугу до последней капли в банке.</p><a class="pill" href="catalog.html">Перейти в каталог</a></div>${pic('assets/wild.webp')}</section>` +
+  onward('tours', harvest)
+const tours =
+  intro(
+    'tours',
+    'Возможность приехать на пасеку, увидеть ремесло изнутри и попробовать мёд там, где он рождается.',
+    harvest,
+    'hive',
+  ) +
+  cloud(
+    'Знакомство своими глазами',
+    'Пасека для нас — место, которое хочется показать. Поэтому приглашаем познакомиться с «Медушей» там, где всё начинается — среди ульев, трав и лесов Борского района.',
+    meadow,
+    'today',
+  ) +
+  collage(
+    'Покажем, как устроена пасека изнутри: познакомим с ульями, расскажем о жизни пчелиной семьи, сезонных работах и пути мёда — от цветущего поля до банки.',
+    'bees',
+    'pour',
+    meadow,
+  ) +
+  cloud(
+    '',
+    'Попробуем мёд вместе и расскажем, как место, сезон и растения влияют на его вкус, аромат и цвет. Это возможность познакомиться с продуктом и с местом, где он рождается.',
+    'bees',
+    'gold',
+  ) +
+  `<section class="visitors"><h2>Фотографии наших<br> посетителей ${pic('assets/heart.svg')}</h2><div>${['tour0', 'tour1', 'tour2', meadow].map((x) => pic(x)).join('')}</div></section>
+<section class="collect yellow">${pic('safety')}<div><h2>Ваша безопасность — самое главное</h2>Перед посещением пасеки мы выдаём защитные костюмы и рассказываем, как вести себя рядом с пчёлами.</div></section>
+<section class="booking"><h2>Экскурсия на пасеку</h2><mark>Обратите внимание. Посещение пасеки возможно с мая по октябрь.</mark><p>Оставьте свой номер телефона для записи на экскурсию</p><form><input type="tel" required placeholder="+7 (___) ___-__-__" aria-label="Ваш телефон" pattern="[+0-9 ()-]{10,20}"><button class="pill">Отправить</button></form>${icon('hive')}</section>` +
+  onward('history', 'family')
+module.exports = (source) => {
+  const footer = source
+    .match(/<footer[\s\S]*?<\/dialog>/)[0]
+    .replace('href="#top"', 'href="index.html"')
+    .replace(
+      /<div><a href="#about".*?<\/div>/,
+      '<div>' + catalog + links + '</div>',
+    )
+    .replace('href="#catalog"', 'href="catalog.html"')
+  const scripts = `<script type="application/json" id="items">${JSON.stringify(products.map(({ id, title, price, weight }) => ({ id, title, price, weight })))}</script><script src="shop.js"></script>`
+  const faq = source.match(/<section id="faq"[\s\S]*?<\/section>/)[0]
+  function page(title, body) {
+    return `<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title} — Медуша</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="site.css"><body class="inside">${nav}<main>${body}</main>${footer}${scripts}</body></html>`
+  }
+  let index = source
+    .replace('<body', '<link rel="stylesheet" href="site.css"><body')
+    .replace(/<nav>[\s\S]*?<\/nav>/, nav)
+    .replace(/<footer[\s\S]*?<\/dialog>/, footer)
+    .replace('#catalog', 'catalog.html')
+    .replace('#craft', 'craft.html')
+    .replace('#vision', 'history.html')
+    .replace('</body>', scripts + '</body>')
+  for (const id of ['wild', 'floral'])
+    index = index.replace(
+      new RegExp('(<figcaption data-up>)([^<]+)(</figcaption>)'),
+      (m, a, b, c) => a + link(id, b) + c,
+    )
+  const pages = { index, catalog: page('Каталог', store + faq) }
+  for (const [id, body] of Object.entries({ history, craft, tours }))
+    pages[id] = page(stories[id], body)
+  for (const p of products) pages[p.id] = page(p.title, product(p))
+  return pages
+}
