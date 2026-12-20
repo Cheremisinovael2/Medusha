@@ -935,8 +935,8 @@ nav .more .wing {
   transform: rotate(26deg);
 }
 .quote .flying {
-  rotate: 109deg;
-  left: 63%;
+  transform: scaleX(-1) rotate(109deg);
+  left: 64%;
   top: 59%;
   width: 3.5%;
   animation: none;
@@ -956,12 +956,12 @@ nav .more .wing {
 .inside main #faq h2 img,
 .inside main .info > h2 img {
   position: absolute;
-  width: 0.94em;
-  height: 2.6em;
+  width: 0.68em;
+  height: 1.88em;
   min-height: 0;
   max-height: none;
-  left: calc(100% + 0.85em);
-  top: -0.12em;
+  left: calc(100% + 0.64em);
+  top: 0.14em;
   transform: rotate(113deg);
   pointer-events: none;
 }
@@ -969,19 +969,40 @@ nav .more .wing {
   left: 69%;
   top: -0.3em;
 }
+.rail article h3 {
+  margin-bottom: 12px;
+}
+.rail article small {
+  margin-top: 20px;
+}
 @media (min-width: 761px) {
+  footer {
+    --links-height: calc(6vw + 1.2rem);
+    --footer-caption: min(1rem, 1.45vw);
+    grid-template-rows: 14vw 1fr var(--links-height);
+    padding-bottom: 2.2vw;
+  }
+  footer .village {
+    top: auto;
+    bottom: 2.2vw;
+  }
   footer div:nth-of-type(3),
   footer div:last-child {
     position: static;
     grid-area: 3/2/4/4;
-    align-self: start;
+    font-size: var(--footer-caption);
+    align-self: stretch;
+    justify-content: space-between;
+    gap: 0;
   }
   footer div:last-child {
     justify-self: end;
+    align-content: space-between;
+    column-gap: 1vw;
+    font-size: var(--footer-caption);
   }
   footer div:nth-of-type(3) {
     justify-self: start;
-    gap: 1.35vw;
   }
 }
 /* История */
@@ -1205,8 +1226,8 @@ nav .more .wing {
   .inside main #faq h2 img {
     left: 84%;
     top: 0.4em;
-    width: 0.8em;
-    height: 2em;
+    width: 0.6em;
+    height: 1.6em;
   }
   .memory,
   .memory.founder:before {
