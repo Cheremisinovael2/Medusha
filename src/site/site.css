@@ -1962,3 +1962,138 @@ header .hero {
     margin-top: 3vw;
   }
 }
+
+.tour-request {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  column-gap: 2vw;
+  position: relative;
+}
+.tour-request label {
+  grid-column: 1;
+  line-height: 1.35;
+}
+.tour-request input {
+  grid-column: 1;
+  width: 100%;
+  min-width: 0;
+  color: white;
+  background: transparent;
+  font: inherit;
+  font-size: max(16px, 1.35vw);
+  border: 0;
+  border-bottom: 1px dashed currentColor;
+  border-radius: 0;
+  padding: 0.55em 0;
+  margin: 0;
+}
+.tour-request input:focus {
+  outline: 0;
+  border-bottom: 2px solid white;
+}
+.tour-request input::placeholder {
+  color: var(--milk);
+  opacity: 0.75;
+}
+.tour-request button {
+  grid-area: 1/2/3/3;
+  padding: 1em 3.2em;
+  min-height: 44px;
+}
+.tour-request output {
+  grid-column: 1/-1;
+  font-size: 0.88em;
+}
+.tour-request output:not(:empty) {
+  padding-top: 0.4em;
+}
+footer .tour-request {
+  grid-column: 1/-1;
+}
+@media (min-width: 761px) {
+  footer {
+    grid-template-rows: 14vw 9.8vw 1fr var(--links-height);
+    grid-template-columns: 50.4% 17% 32.6%;
+  }
+  footer > a {
+    width: 34.3vw;
+    top: 2.4vw;
+  }
+  footer .tour-request {
+    grid-area: 2/2/3/4;
+    align-self: start;
+    width: min(100%, max(35vw, 365px));
+    column-gap: 2vw;
+  }
+  footer .tour-request label {
+    max-width: 30ch;
+    font-size: min(1rem, 1.04vw);
+  }
+  footer .tour-request button {
+    width: max(14vw, 116px);
+    padding-inline: 1em;
+  }
+  footer div:first-of-type,
+  footer div:nth-of-type(2) {
+    grid-row: 3;
+    gap: 1.65vw;
+    font-size: 1rem;
+    font-weight: 400;
+  }
+  footer div:nth-of-type(3),
+  footer div:last-child {
+    grid-row: 4;
+  }
+  footer .tour-request output {
+    position: absolute;
+    top: 100%;
+    width: 145%;
+    max-width: 46vw;
+    font-size: min(0.88em, 1.25vw);
+  }
+}
+@media (min-width: 761px) and (max-width: 1100px) {
+  footer {
+    grid-template-rows: 12vw 104px 1fr var(--links-height);
+    min-height: 415px;
+  }
+  footer .tour-request {
+    column-gap: 1vw;
+  }
+  footer .tour-request label {
+    font-size: 12px;
+  }
+  footer div:first-of-type,
+  footer div:nth-of-type(2) {
+    gap: 1vw;
+  }
+}
+@media (max-width: 760px) {
+  .booking .tour-request,
+  footer .tour-request {
+    grid-template-columns: 1fr auto;
+    column-gap: 10px;
+  }
+  .tour-request label {
+    grid-column: 1/-1;
+    margin-bottom: 8px;
+  }
+  .tour-request button {
+    grid-area: 2/2;
+    padding: 1em;
+  }
+  .tour-request input {
+    font-size: 16px;
+  }
+}
+@media (max-width: 365px) {
+  .booking .tour-request,
+  footer .tour-request {
+    grid-template-columns: 1fr;
+  }
+  .tour-request button {
+    grid-area: auto;
+    margin-top: 12px;
+  }
+}

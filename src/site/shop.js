@@ -112,16 +112,85 @@
       dialog.showModal()
     }
   }
-  if ($('.booking form'))
-    $('.booking form').onsubmit = (e) => {
-      e.preventDefault()
-      const form = e.target
-      if (!form.querySelector('p'))
-        form.insertAdjacentHTML(
-          'beforeend',
-          '<p role="status">Заявка не отправлена. Онлайн-запись пока не подключена.</p>',
-        )
+  function setupPhone(form) {
+    const input = form.querySelector('input')
+    const status = form.querySelector('[role="status"]')
+    const digits = (text) => text.replace(/\D/g, '')
+    const format = (number) => {
+      if (!number) return ''
+      let result = '+7 (' + number.slice(0, 3)
+      if (number.length > 3) result += ') ' + number.slice(3, 6)
+      if (number.length > 6) result += '-' + number.slice(6, 8)
+      if (number.length > 8) result += '-' + number.slice(8)
+      return result
     }
+
+    function update() {
+      const raw = input.value
+      let number = digits(raw)
+      let cursor = digits(raw.slice(0, input.selectionStart)).length
+      if (raw.startsWith('+7')) {
+        number = number.slice(1)
+        cursor--
+      }
+      if (number.length === 11 && /^[78]/.test(number)) {
+        number = number.slice(1)
+        cursor--
+      }
+      number = number.slice(0, 10)
+      input.value = format(number)
+      const position =
+        cursor <= 0
+          ? Math.min(4, input.value.length)
+          : format(number.slice(0, cursor)).length
+      input.setSelectionRange(position, position)
+      input.setCustomValidity(
+        number.length && number.length < 10 ? 'Введите номер полностью' : '',
+      )
+      status.textContent = ''
+    }
+
+    input.addEventListener('beforeinput', (event) => {
+      if (!event.cancelable || input.selectionStart !== input.selectionEnd)
+        return
+      const start = input.selectionStart
+      if (event.inputType === 'deleteContentBackward') {
+        event.preventDefault()
+        if (start <= 4) return
+        const index = input.value.slice(0, start).search(/\d\D*$/)
+        input.setRangeText('', index, start, 'start')
+        update()
+      } else if (event.inputType === 'deleteContentForward') {
+        event.preventDefault()
+        const from = Math.max(4, start)
+        const offset = input.value.slice(from).search(/\d/)
+        if (offset < 0) return
+        input.setRangeText('', from, from + offset + 1, 'start')
+        update()
+      }
+    })
+    input.addEventListener('input', update)
+    input.addEventListener('focus', () => {
+      if (!input.value) input.value = '+7 ('
+      input.setSelectionRange(input.value.length, input.value.length)
+    })
+    input.addEventListener('blur', () => {
+      if (input.value === '+7 (') input.value = ''
+    })
+    input.addEventListener('paste', (event) => {
+      const pasted = event.clipboardData.getData('text')
+      if (digits(pasted).length < 10) return
+      event.preventDefault()
+      input.value = pasted.trim()
+      update()
+    })
+    form.addEventListener('submit', (event) => {
+      event.preventDefault()
+      status.textContent =
+        'Заявка не отправлена. Онлайн-запись пока не подключена.'
+    })
+  }
+  document.querySelectorAll('.tour-request').forEach(setupPhone)
 })()
 if (document.querySelector('.rail')) {
   const track = document.querySelector('.rail')

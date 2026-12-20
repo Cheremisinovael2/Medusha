@@ -193,6 +193,16 @@ const craft = `<div class="craft-page">
   </section>
   ${onward('tours', harvest)}
 </div>`
+const tourRequest = id => `
+  <form class="tour-request">
+    <label for="${id}">Оставьте свой номер телефона для записи на экскурсию*</label>
+    <input id="${id}" type="tel" inputmode="tel" autocomplete="tel" required
+      placeholder="+7 (___) ___-__-__" pattern="[+]7 [(][0-9]{3}[)] [0-9]{3}-[0-9]{2}-[0-9]{2}"
+      title="Введите номер в формате +7 (999) 999-99-99">
+    <button class="pill">Отправить</button>
+    <output role="status"></output>
+  </form>`
+
 const tours = `<div class="tours-page">
   ${intro('tours', 'Возможность приехать на пасеку, увидеть ремесло изнутри и попробовать мёд там, где он рождается.', harvest, 'hive')}
   <section class="memory landscape">
@@ -224,11 +234,7 @@ const tours = `<div class="tours-page">
   <section class="booking">
     <h2 data-up>Экскурсия на пасеку</h2>
     <mark>! Обратите внимание. Посещение пасеки происходит в период с мая по октябрь.</mark>
-    <form>
-      <label for="tour-phone">Оставьте свой номер телефона для записи на экскурсию*</label>
-      <input id="tour-phone" type="tel" autocomplete="tel" required placeholder="+7 (___) ___-__-__" pattern="[+0-9 ()\\-]{10,20}">
-      <button class="pill">Отправить</button>
-    </form>
+    ${tourRequest('tour-phone')}
     ${icon('hive')}
   </section>
   ${onward('history', 'couple')}
@@ -239,7 +245,7 @@ module.exports = (source) => {
     .replace('href="#top"', 'href="index.html"')
     .replace(
       /<div><a href="#about".*?<\/div>/,
-      '<div>' + catalog + links + '</div>',
+      tourRequest('footer-phone') + '<div>' + catalog + links + '</div>',
     )
     .replace('href="#catalog"', 'href="catalog.html"')
   const scripts = `<script type="application/json" id="items">${JSON.stringify(products.map(({ id, title, price, weight }) => ({ id, title, price, weight })))}</script><script src="shop.js"></script>`
