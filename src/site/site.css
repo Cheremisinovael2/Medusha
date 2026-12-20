@@ -35,6 +35,13 @@ header #cart img {
   filter: brightness(0) saturate(100%) invert(88%) sepia(51%) saturate(1009%)
     hue-rotate(317deg);
 }
+header:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #32200e47;
+  pointer-events: none;
+}
 header h1,
 header p,
 header .pill {
