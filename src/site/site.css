@@ -930,3 +930,357 @@ nav .more a {
     font-size: 4.44vw;
   }
 }
+/* Общие элементы */
+nav .more .wing {
+  transform: rotate(26deg);
+}
+.quote .flying {
+  rotate: 109deg;
+  left: 63%;
+  top: 59%;
+  width: 3.5%;
+  animation: none;
+}
+.quote p {
+  top: 69%;
+}
+#faq,
+.info > section + section + h2 {
+  margin-top: 64px;
+}
+#faq h2 {
+  width: fit-content;
+  margin-inline: auto;
+}
+#faq h2 img,
+.inside main #faq h2 img,
+.inside main .info > h2 img {
+  position: absolute;
+  width: 0.94em;
+  height: 2.6em;
+  min-height: 0;
+  max-height: none;
+  left: calc(100% + 0.85em);
+  top: -0.12em;
+  transform: rotate(113deg);
+  pointer-events: none;
+}
+.inside main .info > h2 img {
+  left: 69%;
+  top: -0.3em;
+}
+@media (min-width: 761px) {
+  footer div:nth-of-type(3),
+  footer div:last-child {
+    position: static;
+    grid-area: 3/2/4/4;
+    align-self: start;
+  }
+  footer div:last-child {
+    justify-self: end;
+  }
+  footer div:nth-of-type(3) {
+    justify-self: start;
+    gap: 1.35vw;
+  }
+}
+/* История */
+.memory {
+  margin: 5vw auto;
+  width: 100%;
+  height: 59vw;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  background: url(assets/cloud.svg) center/59.4% 100% no-repeat;
+}
+.memory.founder {
+  isolation: isolate;
+  background: none;
+  color: white;
+}
+.memory.founder:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: inherit;
+  background: url(assets/cloud.svg) center/59.4% 100% no-repeat;
+  filter: grayscale(1) brightness(0.77) sepia(0.35) hue-rotate(182deg)
+    saturate(2);
+  z-index: -1;
+}
+.memory > div {
+  width: 40%;
+  font-size: 1.55vw;
+  position: relative;
+}
+.memory.heritage > div {
+  width: 43%;
+}
+.memory h2 {
+  font-size: 3.35vw;
+  margin: 0 auto 2vw;
+  text-align: left;
+  width: 26vw;
+}
+.inside main .memory h2 img {
+  margin-left: 3.4vw;
+}
+.memory small {
+  position: absolute;
+  top: calc(100% + 5.5vw);
+  left: 66%;
+  width: 24vw;
+  color: var(--blue);
+  font-size: 1.36vw;
+  margin: 0;
+}
+.memory small img {
+  position: absolute;
+  bottom: calc(100% + 0.85vw);
+  width: 3vw;
+  left: 40%;
+  transform: rotate(109deg);
+}
+.founder small {
+  color: var(--ink);
+}
+.founder small img,
+.founder span img {
+  filter: brightness(0.26);
+}
+.memory > img {
+  position: absolute;
+  right: 2.4%;
+  top: 5%;
+  width: 21%;
+  aspect-ratio: 1;
+}
+.memory > img + img {
+  left: 2.4%;
+  top: auto;
+  bottom: 6%;
+  width: 14.6%;
+  mask: url(assets/field-mask.svg) center/cover;
+}
+.memory > span {
+  display: flex;
+  align-items: end;
+  position: absolute;
+  left: 18%;
+  top: 18%;
+  width: 8%;
+}
+.memory span img {
+  width: 70%;
+}
+.memory span img:first-child:not(:only-child) {
+  width: 34%;
+}
+.family span {
+  filter: grayscale(1) invert(1) sepia(0.3) hue-rotate(185deg) saturate(2);
+}
+.milestone {
+  height: 78.7vw;
+}
+.milestone > * {
+  position: absolute;
+}
+.milestone small {
+  left: 2.4%;
+  top: 2.2vw;
+  margin: 0;
+}
+.milestone h2 {
+  font-size: 9vw;
+  left: 44%;
+  top: 35vw;
+  z-index: 1;
+}
+.milestone img:first-of-type {
+  width: 41.5%;
+  right: 2.2%;
+  top: 2.2vw;
+  height: 42.8vw;
+}
+.milestone img:nth-of-type(2) {
+  left: 2.2%;
+  width: 27.2%;
+  top: 23.6vw;
+  height: 28vw;
+}
+.milestone p {
+  left: 18.4%;
+  width: 13.1%;
+  top: 54vw;
+  font-size: 1.1vw;
+}
+[data-year='1970'] {
+  background: var(--blue);
+}
+[data-year='1970'] img:nth-of-type(3) {
+  left: 23%;
+  top: 16vw;
+  width: 13.5%;
+}
+[data-year='1970'] img:nth-of-type(4) {
+  left: 45%;
+  bottom: 2vw;
+  width: 13%;
+}
+[data-year='1980'] {
+  height: 49vw;
+}
+[data-year='1980'] p {
+  top: 4.4vw;
+}
+[data-year='1980'] h2,
+[data-year='2020'] h2 {
+  top: 22vw;
+}
+[data-year='1980'] img:first-of-type,
+[data-year='2020'] img:first-of-type {
+  width: 27.2%;
+  right: 18.4%;
+  top: 4.4vw;
+}
+[data-year='1980'] img:nth-of-type(2),
+[data-year='2020'] img:nth-of-type(2) {
+  left: 18.4%;
+  width: 13%;
+  height: 21vw;
+  top: 26vw;
+}
+[data-year='2014'] {
+  height: 42vw;
+}
+[data-year='2014'] h2 {
+  left: auto;
+  right: 10%;
+  top: 0;
+}
+[data-year='2014'] small {
+  top: 50%;
+}
+[data-year='2020'] {
+  height: 66vw;
+}
+[data-year='2020'] p {
+  top: 4vw;
+  left: 22%;
+}
+[data-year='2020'] p + p {
+  top: 56vw;
+  left: 65%;
+}
+[data-year='2020'] img:nth-of-type(2) {
+  top: 43vw;
+  left: 22%;
+}
+[data-year='Сегодня'] h2 {
+  left: 38%;
+  top: 27vw;
+}
+[data-year='Сегодня'] p {
+  left: 56%;
+  top: 47vw;
+  width: 27%;
+}
+[data-year='Сегодня'] img:last-child {
+  width: 13%;
+  left: 27%;
+  bottom: 2vw;
+}
+@media (max-width: 760px) {
+  .quote .flying {
+    width: 5%;
+    top: 64%;
+  }
+  #faq h2,
+  .inside main #faq h2 {
+    width: 76%;
+    font-size: 8vw;
+  }
+  #faq h2 img,
+  .inside main #faq h2 img {
+    left: 84%;
+    top: 0.4em;
+    width: 0.8em;
+    height: 2em;
+  }
+  .memory,
+  .memory.founder:before {
+    background-size: 100% 100%;
+  }
+  .memory {
+    height: auto;
+    min-height: 125vw;
+    padding: 26vw 0 34vw;
+    margin: 12vw 0;
+  }
+  .memory > div,
+  .memory.heritage > div {
+    width: 72%;
+    font-size: clamp(12px, 3.4vw, 16px);
+  }
+  .memory h2 {
+    width: 60vw;
+    font-size: 7vw !important;
+  }
+  .memory small {
+    top: calc(100% + 9vw);
+    left: 35%;
+    width: 52vw;
+    font-size: 3vw;
+  }
+  .memory small img {
+    width: 6vw;
+  }
+  .memory > span {
+    top: 8%;
+    width: 14%;
+  }
+  .memory > img {
+    top: 0;
+  }
+  .milestone {
+    height: auto;
+    display: grid;
+    grid-template-columns: 32% 1fr;
+    gap: 4vw;
+    padding: 6vw 4vw;
+    align-items: center;
+  }
+  .milestone > * {
+    position: static;
+  }
+  .milestone h2 {
+    font-size: 14vw !important;
+  }
+  .milestone p {
+    width: auto;
+    grid-column: span 2;
+  }
+  main .milestone img:nth-of-type(n) {
+    width: 100%;
+    height: 40vw;
+  }
+  main .milestone img:nth-of-type(3),
+  main .milestone img:nth-of-type(4) {
+    height: 18vw;
+    object-fit: contain;
+  }
+  .milestone img:first-of-type {
+    grid-column: 2;
+    grid-row: 2;
+  }
+}
+.inside main .memory.heritage h2 {
+  width: 29vw;
+  white-space: nowrap;
+}
+@media (max-width: 760px) {
+  .inside main .memory.heritage h2 {
+    width: 65vw;
+  }
+}
