@@ -564,21 +564,42 @@ dialog p button {
   overflow: hidden;
   border-radius: 0.8vw;
 }
-.onward a:after {
-  content: '↗';
+.inside main .onward h2 {
+  width: max-content;
+  margin: 0 auto 2vw;
+  text-align: left;
+  font-size: clamp(30px, 4.44vw, 110px);
+  line-height: 1;
+}
+.onward h2 span {
+  display: flex;
+  align-items: center;
+  margin: 0.1em 0 0 1.2em;
+  gap: 0.22em;
+}
+.onward h2 span::before {
+  content: '';
+  width: 1.38em;
+  aspect-ratio: 610 / 389;
+  background: currentColor;
+  mask: url(media/book.svg) center / contain no-repeat;
+  transform: rotate(6deg);
+}
+.onward a::after {
+  content: '';
   position: absolute;
-  right: 4%;
-  top: 5%;
-  font-size: 2rem;
-  border: 1px solid;
-  border-radius: 50%;
-  width: 2.6rem;
-  text-align: center;
+  top: 5.5%;
+  right: 6%;
+  width: clamp(28px, 4.15vw, 100px);
+  aspect-ratio: 1;
+  background: url(media/onward.svg) center / contain no-repeat;
+  filter: drop-shadow(0 1px 2px rgb(61 41 23 / 40%));
+  pointer-events: none;
 }
 .onward img {
   height: 43vw;
 }
-.onward span {
+.onward a span {
   position: absolute;
   left: 5%;
   bottom: 4%;
@@ -883,7 +904,7 @@ dialog p button {
   .booking .pill {
     padding: 1rem;
   }
-  .onward span {
+  .onward a span {
     font-size: 6vw;
   }
   dialog {
@@ -1228,9 +1249,6 @@ nav .more .wing {
 }
 .memory.family + .onward img {
   object-position: center bottom;
-}
-.memory.family + .onward a:after {
-  content: '→';
 }
 .memory.family + .onward {
   border-radius: 0;

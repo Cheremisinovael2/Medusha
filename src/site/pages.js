@@ -59,7 +59,7 @@ const cloud = (title, body, a, b, blue = false) =>
 const collage = (text, a, b, c) =>
   `<section class="collage">${pic(a)}<p data-up>${text}</p>${pic(b)}${pic(c)}</section>`
 const onward = (id, img) =>
-  `<section class="onward"><h2>История<br>${icon('book')} продолжается</h2>${link('catalog', pic('floral') + '<span>Каталог</span>')}${link(id, pic(img) + '<span>' + stories[id] + '</span>')}</section>`
+  `<section class="onward"><h2>История <span>продолжается</span></h2>${link('catalog', pic('floral') + '<span>Каталог</span>')}${link(id, pic(img) + '<span>' + stories[id] + '</span>')}</section>`
 const meadow = 'assets/meadow.webp',
   worker = 'assets/natalia.webp',
   harvest = 'assets/harvest.webp'
