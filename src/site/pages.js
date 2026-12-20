@@ -251,13 +251,24 @@ module.exports = (source) => {
       '<img src="assets/vk.webp" alt="ВКонтакте">',
       '<a href="https://vk.ru/club240701596" target="_blank" rel="noopener noreferrer" aria-label="Медуша во ВКонтакте"><img src="assets/vk.webp" alt=""></a>',
     )
-  const confirmation = `<dialog id="tour-confirmation" aria-labelledby="tour-thanks" aria-describedby="tour-mode">
+    .replace('<dialog>', '<dialog id="basket" aria-label="Корзина">')
+    .replace('</h2><a href="catalog.html"', `</h2>
+      <form id="checkout" hidden>
+        <label><input type="checkbox" required autocomplete="off">
+          <span>Я даю согласие на обработку персональных данных для оформления заказа</span>
+        </label>
+        <button class="pill" disabled>Оформить заказ</button>
+      </form>
+      <a href="catalog.html"`)
+  const confirmation = (id, message, note) => `<dialog class="confirmation" id="${id}-confirmation" aria-labelledby="${id}-thanks" aria-describedby="${id}-mode">
     ${icon('bee')}
-    <p id="tour-thanks">Спасибо за заявку. Совсем скоро мы свяжемся с вами</p>
-    <p id="tour-mode">Тестовый режим. Номер не отправлен.</p>
+    <p class="thanks" id="${id}-thanks">${message}</p>
+    <p class="mode" id="${id}-mode">Тестовый режим. ${note}</p>
     <form method="dialog"><button class="pill" autofocus>Закрыть</button></form>
   </dialog>`
-  const scripts = `${confirmation}<script type="application/json" id="items">${JSON.stringify(products.map(({ id, title, price, weight }) => ({ id, title, price, weight })))}</script><script src="shop.js"></script>`
+  const messages = confirmation('tour', 'Спасибо за заявку. Совсем скоро мы свяжемся с вами', 'Номер не отправлен.') +
+    confirmation('order', 'Благодарим за оформление заказа. В ближайшее время мы свяжемся с вами, чтобы его подтвердить', 'Заказ не отправлен.')
+  const scripts = `${messages}<script type="application/json" id="items">${JSON.stringify(products.map(({ id, title, price, weight }) => ({ id, title, price, weight })))}</script><script src="shop.js"></script>`
   const faq = source.match(/<section id="faq"[\s\S]*?<\/section>/)[0]
   function page(title, body) {
     return `<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title} — Медуша</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="site.css"><body class="inside">${nav}<main>${body}</main>${footer}${scripts}</body></html>`

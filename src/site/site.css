@@ -2089,25 +2089,69 @@ footer a[target='_blank']:focus-visible {
   outline-offset: 4px;
   border-radius: 22%;
 }
-#tour-confirmation {
+.confirmation {
   width: min(90vw, 32rem);
   padding: clamp(24px, 4vw, 48px);
   text-wrap: balance;
 }
-#tour-confirmation img {
+.confirmation img {
   width: 3rem;
   margin: 0 auto 1.5rem;
 }
-#tour-thanks {
+.confirmation .thanks {
   font-size: 1.4rem;
   line-height: 1.35;
 }
-#tour-mode {
+.confirmation .mode {
   font-size: .9rem;
   line-height: 1.4;
 }
-#tour-confirmation button {
+.confirmation button {
   position: static;
   margin-top: .75rem;
   font-size: 1rem;
+}
+
+#checkout:not([hidden]) {
+  display: grid;
+  justify-items: center;
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+#checkout label {
+  display: flex;
+  gap: .75rem;
+  max-width: 29rem;
+  align-items: flex-start;
+  line-height: 1.4;
+  text-align: left;
+  cursor: pointer;
+}
+#checkout input {
+  flex: none;
+  width: 1.35rem;
+  height: 1.35rem;
+  margin: 0;
+  accent-color: var(--ink);
+}
+#checkout button {
+  position: static;
+  background: var(--sun);
+  color: var(--ink);
+  font-size: 1rem;
+}
+#checkout button:disabled {
+  opacity: .62;
+  cursor: not-allowed;
+}
+#checkout button:enabled:hover {
+  background: var(--ink);
+  color: white;
+}
+#checkout:not([hidden]) + a {
+  margin-top: 1.25rem;
+  background: transparent;
+  color: var(--ink);
+  text-decoration: underline;
+  padding: .6rem;
 }

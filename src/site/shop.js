@@ -50,7 +50,26 @@
   try {
     basket = JSON.parse(localStorage.getItem('medusha-cart')) || {}
   } catch {}
-  const dialog = $('dialog')
+  const dialog = $('#basket')
+  const checkout = $('#checkout')
+  const consent = checkout.querySelector('input')
+  const orderButton = checkout.querySelector('button')
+
+  function resetConsent() {
+    consent.checked = false
+    orderButton.disabled = true
+  }
+  consent.onchange = () => {
+    orderButton.disabled = !consent.checked
+  }
+  dialog.addEventListener('close', resetConsent)
+  checkout.onsubmit = (event) => {
+    event.preventDefault()
+    if (checkout.hidden || !consent.checked) return
+    dialog.close()
+    $('#order-confirmation').showModal()
+  }
+
   function render() {
     let sum = 0
     dialog.querySelectorAll('p').forEach((p) => p.remove())
@@ -68,11 +87,13 @@
         save()
       }
       line.append(remove)
-      dialog.querySelector('a').before(line)
+      checkout.before(line)
     }
     dialog.querySelector('h2').textContent = sum
       ? 'Корзина · ' + sum + ' ₽'
       : 'Корзина пуста'
+    checkout.hidden = sum === 0
+    resetConsent()
     $('#cart').classList.toggle('filled', sum > 0)
   }
   function save() {
