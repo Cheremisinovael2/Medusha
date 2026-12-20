@@ -1080,7 +1080,17 @@ nav .more .wing {
   top: auto;
   bottom: 6%;
   width: 14.6%;
-  mask: url(assets/field-mask.svg) center/cover;
+}
+.memory:not(.founder)::after,
+[data-year='1970']::after {
+  content: '';
+  position: absolute;
+  left: 2.4%;
+  bottom: 6%;
+  width: 14.6%;
+  aspect-ratio: 1;
+  background: url(assets/field-mask.svg) center/100% 100% no-repeat;
+  pointer-events: none;
 }
 .memory > span {
   display: flex;
@@ -1170,19 +1180,93 @@ nav .more .wing {
   height: 21vw;
   top: 26vw;
 }
-[data-year='2014'] {
-  height: 42vw;
+[data-year='1970']::after {
+  width: 13%;
+  left: 45%;
+  bottom: 2vw;
+  background-color: var(--sun);
+  mask: url(assets/field-mask.svg) center/100% 100%;
+  background-image: none;
 }
-[data-year='2014'] h2 {
-  left: auto;
-  right: 10%;
-  top: 0;
+[data-year='1970'] img:nth-of-type(4) {
+  aspect-ratio: 1;
 }
-[data-year='2014'] small {
-  top: 50%;
+.first-hives {
+  margin-top: 14vw;
+  display: grid;
+  grid-template-columns: 56vw 1fr;
+  align-items: center;
+  background: var(--sun);
+  padding: 2.2vw;
+}
+.first-hives h2 {
+  position: absolute;
+  right: 15%;
+  bottom: calc(100% - 0.1em);
+  font-size: 9vw;
+}
+.first-hives img:first-of-type {
+  height: 27.8vw;
+  object-position: center 52%;
+}
+.first-hives small {
+  position: absolute;
+  right: 2.2vw;
+  top: 2.2vw;
+  margin: 0;
+}
+.first-hives p {
+  margin-left: 15.4vw;
+  width: 13.2vw;
+  font-size: 1.1vw;
+}
+.first-hives img:last-child {
+  position: absolute;
+  bottom: 4.5vw;
+  left: 67%;
+  width: 5.6vw;
+}
+.memory.family + .onward img {
+  object-position: center bottom;
+}
+.memory.family + .onward a:after {
+  content: '→';
+}
+.memory.family + .onward {
+  border-radius: 0;
+}
+@media (min-width: 761px) {
+  .intro:has(+ .memory.heritage) {
+    padding-top: 5vw;
+  }
+  .first-hives h2 {
+    bottom: calc(100% - 0.21em);
+  }
+  [data-year='2020'] img:first-of-type {
+    right: 22.2%;
+  }
+  [data-year='2020'] h2 {
+    top: 27vw;
+  }
+  [data-year='2020'] small {
+    top: 5vw;
+  }
+  .memory.founder > div {
+    width: 48%;
+    font-size: 1.9vw;
+  }
+  .memory.family > div {
+    width: 37%;
+  }
+  .memory.heritage {
+    margin-bottom: 7vw;
+  }
+  .milestone small, .first-hives small {
+    font-size: 1.1vw;
+  }
 }
 [data-year='2020'] {
-  height: 66vw;
+  height: 67.5vw;
 }
 [data-year='2020'] p {
   top: 4vw;
@@ -1261,6 +1345,33 @@ nav .more .wing {
   }
   .memory > img {
     top: 0;
+  }
+  [data-year='1970']::after {
+    display: none;
+  }
+  .first-hives {
+    display: block;
+    padding: 5vw;
+    margin-top: 22vw;
+  }
+  .first-hives h2 {
+    right: 5%;
+    font-size: 15vw !important;
+  }
+  .first-hives img:first-of-type {
+    height: 46vw;
+  }
+  .first-hives small {
+    display: none;
+  }
+  .first-hives p {
+    margin: 5vw 0 0;
+    width: 78%;
+  }
+  .first-hives img:last-child {
+    left: auto;
+    right: 5vw;
+    width: 12vw;
   }
   .milestone {
     height: auto;
