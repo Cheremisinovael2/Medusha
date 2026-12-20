@@ -1279,7 +1279,8 @@ nav .more .wing {
   .memory.heritage {
     margin-bottom: 7vw;
   }
-  .milestone small, .first-hives small {
+  .milestone small,
+  .first-hives small {
     font-size: 1.1vw;
   }
 }
@@ -1479,4 +1480,261 @@ header .hero {
   inset: 0;
   width: 100%;
   height: 100%;
+}
+
+/* Ремесло */
+.craft-page .intro {
+  padding-top: 5vw;
+}
+.inside main .craft-page .intro h1 img {
+  max-height: 1.15em;
+  width: 0.8em;
+  vertical-align: middle;
+}
+.craft-page .memory {
+  margin-block: 4.5vw;
+}
+.landscape h2 {
+  width: 35vw;
+  line-height: 1.18;
+}
+.landscape h2 span,
+.manual h2 span {
+  display: block;
+  white-space: nowrap;
+  margin-left: 2.5em;
+}
+.landscape > div {
+  width: 42%;
+  font-size: clamp(14px, 1.39vw, 24px);
+}
+.landscape small {
+  width: 15vw;
+  left: 71%;
+}
+.craft-page .founder > div {
+  width: 49%;
+  font-size: clamp(16px, 1.8vw, 32px);
+}
+.craft-panel {
+  height: 74vw;
+  background: var(--blue);
+}
+.craft-panel.light {
+  height: 70vw;
+  background: transparent;
+}
+.craft-panel > * {
+  position: absolute;
+}
+.craft-panel figure,
+.craft-panel figure:last-child {
+  width: 24.3%;
+  left: 2.4%;
+  top: 6%;
+  margin: 0;
+  font-weight: 400;
+}
+.craft-panel figure:nth-child(2) {
+  left: auto;
+  right: 2.4%;
+  top: 22.5%;
+}
+.craft-panel figure:nth-child(3) {
+  width: 14.6%;
+  left: 18.4%;
+  top: 68%;
+}
+.craft-panel figure img {
+  aspect-ratio: 1;
+}
+.craft-panel figcaption {
+  font:
+    400 clamp(11px, 1.05vw, 19px)/1.2 Fira,
+    monospace;
+  margin: 0.9vw 0 0;
+}
+.craft-panel p {
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 31%;
+  text-align: center;
+  font-size: clamp(14px, 1.5vw, 26px);
+}
+.craft-panel > img {
+  width: 5.7%;
+  left: 6.5%;
+  top: 56%;
+  filter: brightness(0.28);
+}
+.craft-page .manual {
+  grid-template-columns: 32% 46%;
+  justify-content: space-between;
+  align-items: stretch;
+  gap: 4vw;
+  padding: 4vw 20vw 0;
+}
+.manual h2 {
+  text-align: left;
+  padding-left: 4vw;
+}
+.manual h2 span {
+  margin-left: 5em;
+}
+.manual div {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.manual div img {
+  width: 69%;
+  margin-top: 2vw;
+  aspect-ratio: 188/308;
+}
+.manual > img {
+  height: 100%;
+  min-height: 43vw;
+}
+.craft-page .collect {
+  padding: 0 2.2vw;
+  grid-template-columns: 2.65fr 1fr;
+}
+.craft-page .collect > img {
+  height: 30.5vw;
+  min-height: 100%;
+  object-position: center 35%;
+}
+.craft-page .collect div {
+  position: relative;
+}
+.craft-page .collect div img {
+  position: absolute;
+  height: auto;
+  width: 12%;
+  right: 12%;
+  top: 39%;
+}
+.craft-page .collect h2 {
+  margin-bottom: 4vw;
+}
+.craft-page .gift {
+  grid-template-columns: 1fr 1fr;
+  padding: 2.3vw 4vw;
+  gap: 6vw;
+  text-align: center;
+}
+.craft-page .gift div {
+  padding: 0 1vw;
+}
+.craft-page .gift > img {
+  height: 47vw;
+}
+.craft-page .gift h2 {
+  font-size: 4vw;
+  line-height: 1.16;
+  white-space: nowrap;
+}
+.craft-page .gift .pill {
+  margin-top: 1vw;
+}
+@media (max-width: 760px) {
+  .craft-page .intro {
+    padding-top: 8vw;
+  }
+  .craft-page .memory {
+    margin: 8vw 0;
+  }
+  .craft-page .memory > div {
+    width: 76%;
+    font-size: clamp(13px, 3.5vw, 18px);
+  }
+  .landscape h2 {
+    width: 100%;
+    font-size: 6.2vw !important;
+  }
+  .landscape h2 span {
+    margin-left: 1em;
+  }
+  .landscape small {
+    width: 40vw;
+    left: 50%;
+  }
+  .craft-panel,
+  .craft-panel.light {
+    height: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6vw 4vw;
+    padding: 7vw 5vw;
+  }
+  .craft-panel > * {
+    position: static;
+  }
+  .craft-panel figure:nth-child(n) {
+    width: 100%;
+  }
+  .craft-panel p {
+    grid-column: span 2;
+    grid-row: 2;
+    transform: none;
+    width: auto;
+    font-size: 1.05rem;
+  }
+  .craft-panel > img {
+    width: 32%;
+    place-self: center;
+  }
+  .craft-panel figcaption {
+    font-size: 12px;
+    margin-top: 8px;
+  }
+  .craft-page .manual {
+    padding: 8vw 5vw 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5vw;
+  }
+  .manual h2 {
+    padding: 0;
+  }
+  .manual h2 span {
+    margin-left: 3em;
+  }
+  .manual div {
+    display: contents;
+  }
+  .manual div p {
+    grid-column: span 2;
+  }
+  .manual div img,
+  .manual > img {
+    display: block;
+    width: 100%;
+    height: 58vw;
+    margin: 0;
+  }
+  .craft-page .collect {
+    padding: 0 5vw;
+  }
+  .craft-page .collect > img {
+    height: 45vw;
+  }
+  .craft-page .collect div {
+    padding: 6vw;
+  }
+  .craft-page .collect div img {
+    top: 9%;
+    right: 10%;
+    width: 9%;
+  }
+  .craft-page .gift {
+    padding: 5vw;
+  }
+  .craft-page .gift h2 {
+    font-size: 7.6vw !important;
+  }
+  .craft-page .gift > img {
+    height: 95vw;
+  }
 }
