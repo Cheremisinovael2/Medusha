@@ -17,12 +17,12 @@ section,header,footer,figure,figure div,h2,.carousel{position:relative}
 header{height:54.31vw;overflow:hidden;color:var(--sun)}
 .hero{position:absolute;width:115.42%;height:119%;bottom:0;left:-10.14%}
 nav{display:flex;position:relative;align-items:center;justify-content:center;gap:7vw;padding:2.35vw 2.4vw;font-weight:500}
-nav a,nav button,header p{position:relative;text-shadow:0 1px 5px #342308,0 0 15px #271804}
-nav a:first-child,#cart{position:absolute;left:2.45vw;width:2.2vw;filter:drop-shadow(0 1px 4px #3d2917)}
+nav a,nav button,header p{position:relative}
+nav a:first-child,#cart{position:absolute;left:2.45vw;width:2.2vw}
 #cart{left:auto;right:2.3vw;width:2.8vw}
 .wing{position:absolute;right:-1.6vw;top:-1.6vw;width:2vw}
 h1,header p,header .pill{position:absolute;right:2.25vw}
-h1{left:3.54vw;top:8.61vw;width:30.9vw;filter:drop-shadow(0 0 14px #48310f99)}
+h1{left:3.54vw;top:8.61vw;width:30.9vw}
 header p{top:10.45vw;font-size:1.25rem;text-align:right;transition-delay:.13s}
 .pill{display:inline-block;background:var(--sun);color:var(--ink);border-radius:4rem;padding:1rem 3rem;transition:opacity 1s,translate 1s var(--ease),background .4s .1s,color .4s .1s}
 header .pill{bottom:4vw;padding:.75rem 2rem}
