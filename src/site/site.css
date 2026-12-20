@@ -1495,7 +1495,7 @@ header .hero {
   margin-block: 4.5vw;
 }
 .landscape h2 {
-  width: 35vw;
+  width: 100%;
   line-height: 1.18;
 }
 .landscape h2 span,
@@ -1569,7 +1569,7 @@ header .hero {
   filter: brightness(0.28);
 }
 .craft-page .manual {
-  grid-template-columns: 32% 46%;
+  grid-template-columns: 39% 46%;
   justify-content: space-between;
   align-items: stretch;
   gap: 4vw;
