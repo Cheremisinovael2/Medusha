@@ -1,6 +1,38 @@
 nav {
-  z-index: 5;
+  position: sticky;
+  top: 0;
+  z-index: 10;
   min-height: 6vw;
+}
+header nav {
+  position: fixed;
+  inset: 0 0 auto;
+}
+nav.scrolled {
+  background: var(--milk);
+  color: var(--ink);
+}
+header nav.scrolled > a:first-child img,
+header nav.scrolled .wing {
+  filter: brightness(0.24);
+}
+header nav.scrolled #cart img {
+  filter: none;
+}
+nav aside {
+  overflow-y: auto;
+}
+@media (min-width: 1101px) and (hover: hover) and (pointer: fine) {
+  nav {
+    transition: transform 250ms var(--ease);
+  }
+  nav.scrolled:not(.revealed):not(:has(:focus-visible, .more[open])) {
+    transform: translateY(-100%);
+    pointer-events: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  nav { transition: none; }
 }
 nav a:first-child {
   position: static;
@@ -184,7 +216,7 @@ dialog p button {
 }
 .gallery {
   position: sticky;
-  top: 3vh;
+  top: calc(var(--pinned-nav, 0px) + 3vh);
 }
 .next {
   width: 100%;

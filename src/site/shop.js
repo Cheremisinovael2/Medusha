@@ -3,6 +3,44 @@
   const menu = $('aside'),
     more = $('.more'),
     toggle = $('.burger')
+  const nav = $('nav')
+  const desktop = matchMedia('(min-width: 1101px) and (hover: hover) and (pointer: fine)')
+  const mobile = matchMedia('(max-width: 760px)')
+  let pointerY = Infinity
+
+  function updateNav() {
+    const scrolled = window.scrollY > 1
+    nav.classList.toggle('scrolled', scrolled)
+    const reveal = desktop.matches && pointerY <= nav.offsetHeight
+    nav.classList.toggle('revealed', reveal)
+  }
+
+  function trackPointer(event) {
+    if (!desktop.matches || event.pointerType === 'touch') return
+    pointerY = event.clientY
+    updateNav()
+  }
+
+  window.addEventListener('scroll', updateNav, { passive: true })
+  window.addEventListener('pageshow', updateNav)
+  document.addEventListener('pointermove', trackPointer, { passive: true })
+  document.documentElement.addEventListener('pointerleave', () => {
+    pointerY = Infinity
+    updateNav()
+  })
+  function measureNav() {
+    const height = desktop.matches ? 0 : nav.offsetHeight
+    document.documentElement.style.setProperty('--pinned-nav', height + 'px')
+    updateNav()
+  }
+  new ResizeObserver(measureNav).observe(nav)
+  desktop.addEventListener('change', measureNav)
+  mobile.addEventListener('change', () => {
+    openMenu(false)
+    more.open = false
+  })
+  updateNav()
+
   function openMenu(open) {
     menu.hidden = !open
     toggle.setAttribute('aria-expanded', open)

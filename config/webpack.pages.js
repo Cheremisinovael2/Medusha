@@ -50,12 +50,16 @@ module.exports = [
             const pages = require('../src/site/pages')(
               fs.readFileSync(template, 'utf8'),
             )
-            const styleVersion = createHash('sha256')
-              .update(fs.readFileSync(path.join(site, 'site.css')))
+            const version = (file) => createHash('sha256')
+              .update(fs.readFileSync(path.join(site, file)))
               .digest('hex')
               .slice(0, 12)
+            const styleVersion = version('site.css')
+            const shopVersion = version('shop.js')
             for (const [name, html] of Object.entries(pages)) {
-              const versioned = html.replace('href="site.css"', `href="site.css?v=${styleVersion}"`)
+              const versioned = html
+                .replace('href="site.css"', `href="site.css?v=${styleVersion}"`)
+                .replace('src="shop.js"', `src="shop.js?v=${shopVersion}"`)
               emit(name + '.html', versioned)
             }
           },
