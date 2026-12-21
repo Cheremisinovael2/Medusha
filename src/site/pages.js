@@ -309,6 +309,49 @@ module.exports = (source) => {
     pages[id] = page(stories[id], body)
   for (const p of products) pages[p.id] = page(p.title, product(p))
   return Object.fromEntries(
-    Object.entries(pages).map(([name, html]) => [name, polishTypography(html)]),
+    Object.entries(pages).map(([name, html]) => [name, optimizeMedia(polishTypography(html), name)]),
   )
+}
+
+// Retain the original for large displays. The dimensions also reserve space
+// for photos before decoding without overriding the layout's CSS crops.
+function optimizeMedia(html, name) {
+  const dimensions = require('./dimensions.json')
+  let preload = ''
+  const product = products.some(p => p.id === name)
+  const result = html
+    .replace(/<script src=/g, '<script defer src=')
+    .replace(/<img\b[^>]*src="([^"]+\.svg)"[^>]*>/g, (tag, src) => {
+      if (tag.includes('data-critical') || tag.includes('data-src')) return tag
+      return tag.replace('<img ', '<img loading="lazy" decoding="async" ')
+    })
+    .replace('<link rel="stylesheet"', '<link rel="preload" href="assets/FiraMono-Regular.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet"')
+    .replace('srcset="assets/floral.webp"', 'srcset="assets/compact/assets-floral.webp"')
+    .replace(/<img\b[^>]*src="((?:assets|media)\/[^"]+\.webp)"[^>]*>/g, (tag, src) => {
+      const hero = !preload
+      const size = dimensions[src]
+      const small = 'compact/' + src.replace('/', '-')
+      const width = dimensions[small]?.[0]
+      const attrs = []
+      if (hero) {
+        if (!tag.includes('fetchpriority')) attrs.push('fetchpriority="high"')
+      } else {
+        attrs.push('loading="lazy"')
+        if (!tag.includes('fetchpriority')) attrs.push('fetchpriority="low"')
+        if (!tag.includes('decoding')) attrs.push('decoding="async"')
+      }
+      if (size && !tag.includes('width=')) attrs.push('width="' + size[0] + '" height="' + size[1] + '"')
+      if (width && size && width < size[0]) {
+        const slot = hero && !product ? '100vw' : product && hero
+          ? '(max-width: 760px) 90vw, 48vw' : '(max-width: 760px) 76vw, 34vw'
+        attrs.push('srcset="assets/' + small + ' ' + width + 'w, ' + src + ' ' + size[0] + 'w"')
+        attrs.push('sizes="' + slot + '"')
+      }
+      if (hero) {
+        const responsive = attrs.filter(a => /^(srcset|sizes)=/.test(a)).map(a => 'image' + a)
+        preload = '<link rel="preload" as="image" fetchpriority="high" href="' + src + '" ' + responsive.join(' ') + '>'
+      }
+      return tag.replace('<img ', '<img ' + attrs.join(' ') + ' ')
+    })
+  return result.replace('</title>', '</title>' + preload)
 }

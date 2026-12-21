@@ -2288,3 +2288,10 @@ footer a[target='_blank']:focus-visible {
   .gallery div button { min-width: 44px; min-height: 44px; }
   .info section + section img { width: min(36%, 160px); }
 }
+
+/* Immediate feedback, including keyboard navigation. */
+.pill:active, #cart:active, .burger:active { opacity: .76; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
+  [data-up]:not(.show) { opacity: 1; translate: none; }
+}

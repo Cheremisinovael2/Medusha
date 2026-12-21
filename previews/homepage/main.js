@@ -1,24 +1,24 @@
 const select = selector => document.querySelector(selector);
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const root = select('.medusha');
-const loader = createLoader(root);
-const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
-
+// Do not flash a full-screen overlay on a warm cache or after a user action.
 async function openHome() {
-  const critical = document.querySelectorAll('img[data-critical]');
-  const resources = [
-    document.fonts.ready,
-    ...Array.from(critical, image => image.decode())
-  ];
-  // The bee starts at 820 ms and reaches full opacity at 1920 ms.
-  if (!reduced.matches) resources.push(delay(2800));
-
-  let timeout;
-  const deadline = new Promise((_, reject) => {
-    timeout = setTimeout(() => reject(new Error('Загрузка заняла больше 8 секунд')), 8000);
-  });
+  const critical = [...document.querySelectorAll('img[data-critical]')];
+  let timeout, loader;
+  const deadline = new Promise(resolve => { timeout = setTimeout(resolve, 1500); });
+  const ready = critical.map(img => Promise.race([img.decode(), deadline]));
+  const show = setTimeout(() => {
+    if (critical.every(img => img.complete) || window.scrollY ||
+        document.activeElement !== document.body || document.querySelector('dialog[open], details[open], aside:not([hidden])')) return;
+    root.querySelectorAll('[data-src]').forEach(img => { img.src = img.dataset.src; });
+    root.hidden = false;
+    document.body.classList.add('loading');
+    loader = createLoader(root).waitFor(ready);
+  }, 180);
   try {
-    await loader.waitFor(resources.map(task => Promise.race([task, deadline])));
+    await Promise.allSettled(ready);
+    clearTimeout(show);
+    if (loader) await loader;
   } finally {
     clearTimeout(timeout);
     root.hidden = true;
@@ -43,14 +43,22 @@ const mask = select('#leaf path');
 let rotation = 0;
 let frame;
 function rotateMask(target) {
+  if (target === rotation && !frame) return;
   cancelAnimationFrame(frame);
+  // A quarter turn has the same silhouette. On small screens just crossfade.
+  if (reduced.matches || matchMedia('(max-width: 760px)').matches) {
+    mask.setAttribute('transform', 'translate(.5 .5) rotate(45) scale(.002051) translate(-239.52 -236.49)');
+    rotation = target;
+    frame = null;
+    return;
+  }
   const from = rotation;
   const start = performance.now();
   function turn(time) {
-    const t = reduced.matches ? 1 : Math.min(1, Math.max(0, time - start) / 1050);
+    const t = reduced.matches ? 1 : Math.min(1, Math.max(0, time - start) / 480);
     rotation = from + (target - from) * (1 - Math.cos(Math.PI * t)) / 2;
     mask.setAttribute('transform', 'translate(.5 .5) rotate(' + (45 + rotation) + ') scale(.002051) translate(-239.52 -236.49)');
-    if (t < 1) frame = requestAnimationFrame(turn);
+    frame = t < 1 ? requestAnimationFrame(turn) : null;
   }
   turn(start);
 }
@@ -65,8 +73,22 @@ function updateVision() {
   photos.forEach((photo, index) => photo.setAttribute('aria-hidden', index !== step));
   rotateMask(step * 90);
 }
-addEventListener('scroll',updateVision,{passive:true});
-addEventListener('resize',updateVision);
+let pending = false;
+function scheduleVision() {
+  if (pending) return;
+  pending = true;
+  requestAnimationFrame(() => { pending = false; updateVision(); });
+}
+new IntersectionObserver(([entry]) => {
+  if (entry.isIntersecting) {
+    scheduleVision();
+    addEventListener('scroll', scheduleVision, {passive:true});
+    addEventListener('resize', scheduleVision);
+  } else {
+    removeEventListener('scroll', scheduleVision);
+    removeEventListener('resize', scheduleVision);
+  }
+}, {rootMargin:'200px'}).observe(vision);
 updateVision();
 
 document.querySelectorAll('#faq button').forEach(button => {
@@ -86,7 +108,7 @@ async function slide(next) {
   else rail.prepend(rail.lastElementChild);
   const frames = ['translateX(0)','translateX(-'+distance+'px)'];
   const animation = rail.animate({transform:next ? frames : frames.reverse()},
-    {duration:reduced.matches ? 0 : 650,easing:'cubic-bezier(.45,0,.2,1)'});
+    {duration:reduced.matches ? 0 : 320,easing:'cubic-bezier(.45,0,.2,1)'});
   await animation.finished;
   if (next) {
     rail.lastElementChild.remove();

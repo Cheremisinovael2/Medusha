@@ -43,7 +43,7 @@ function animateGarden(root) {
       flower.removeAttribute('style');
       return;
     }
-    const a=pose((now-start)/1000);
+    const a=pose(1.35+(now-start)/1000);
     flower.style.opacity=a.bloom;
     flower.style.transform='rotate('+a.sway+'deg) scale('+(.86+.14*a.bloom)+')';
     bee.style.opacity=a.appear;

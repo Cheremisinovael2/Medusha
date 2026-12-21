@@ -3,11 +3,11 @@
 <title>Медуша — семейная пасека</title>
 <link rel="stylesheet" href="loader.css">
 <link rel="stylesheet" href="style.css">
-<body class="loading">
-<div class="medusha">
+<body>
+<div class="medusha" hidden>
  <div class="garden">
-  <img class="flower" width="62" height="66" src="flower.svg" fetchpriority="high" alt="">
-  <div class="bee"><img src="bee.svg" fetchpriority="high" alt=""></div>
+  <img class="flower" width="62" height="66" data-src="flower.svg" alt="">
+  <div class="bee"><img data-src="bee.svg" alt=""></div>
   <div class="track" role="progressbar" aria-label="Загрузка сайта" aria-valuenow="0"><i></i></div>
  </div>
 </div>
@@ -18,9 +18,9 @@
 <nav><a href="#top"><img src="assets/mark.svg" alt="Медуша"></a>
 <a href="#catalog">Каталог</a><a href="#about">Больше, чем мёд<img class="wing" src="assets/bee.svg" alt=""></a><a href="#contacts">Контакты</a>
 <button id="cart" aria-label="Корзина"><img src="assets/basket.svg" alt=""></button></nav>
-<h1 data-up><img src="assets/logo.svg" data-critical alt="Медуша"></h1>
-<p data-up>Пасека с душой в сердце <br>Нижегородской области.</p>
-<a class="pill" data-up href="#catalog">Перейти в каталог</a>
+<h1><img src="assets/logo.svg" data-critical alt="Медуша"></h1>
+<p>Пасека с душой в сердце <br>Нижегородской области.</p>
+<a class="pill" href="#catalog">Перейти в каталог</a>
 </header>
 <section id="about">
 <div><h2 data-up aria-label="Мы сами работаем с пчёлами, собираем мёд, следим за каждым этапом производства">

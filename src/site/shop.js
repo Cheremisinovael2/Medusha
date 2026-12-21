@@ -7,21 +7,32 @@
   const desktop = matchMedia('(min-width: 1101px) and (hover: hover) and (pointer: fine)')
   const mobile = matchMedia('(max-width: 760px)')
   let pointerY = Infinity
+  let navHeight = nav.offsetHeight
+  let scheduled = false
+  function scheduleNav() {
+    if (scheduled) return
+    scheduled = true
+    requestAnimationFrame(() => {
+      scheduled = false
+      updateNav()
+    })
+  }
 
   function updateNav() {
     const scrolled = window.scrollY > 1
     nav.classList.toggle('scrolled', scrolled)
-    const reveal = desktop.matches && pointerY <= nav.offsetHeight
+    const reveal = desktop.matches && pointerY <= navHeight
     nav.classList.toggle('revealed', reveal)
   }
 
   function trackPointer(event) {
     if (!desktop.matches || event.pointerType === 'touch') return
+    const crossed = (pointerY <= navHeight) !== (event.clientY <= navHeight)
     pointerY = event.clientY
-    updateNav()
+    if (crossed) scheduleNav()
   }
 
-  window.addEventListener('scroll', updateNav, { passive: true })
+  window.addEventListener('scroll', scheduleNav, { passive: true })
   window.addEventListener('pageshow', updateNav)
   document.addEventListener('pointermove', trackPointer, { passive: true })
   document.documentElement.addEventListener('pointerleave', () => {
@@ -29,7 +40,8 @@
     updateNav()
   })
   function measureNav() {
-    const height = desktop.matches ? 0 : nav.offsetHeight
+    navHeight = nav.offsetHeight
+    const height = desktop.matches ? 0 : navHeight
     document.documentElement.style.setProperty('--pinned-nav', height + 'px')
     updateNav()
   }
@@ -149,7 +161,9 @@
       (b, i) =>
         (b.onclick = () => {
           current = i
-          $('.next img').src = b.firstElementChild.src
+          const photo = $('.next img')
+          photo.srcset = b.firstElementChild.srcset
+          photo.src = b.firstElementChild.src
           buttons.forEach((item) =>
             item.setAttribute('aria-pressed', item === b),
           )
@@ -258,7 +272,7 @@ if (document.querySelector('.rail')) {
       if (i) track.append(track.firstElementChild)
       else track.prepend(track.lastElementChild)
       if (!matchMedia('(prefers-reduced-motion: reduce)').matches)
-        track.animate([{ opacity: 0.35 }, { opacity: 1 }], { duration: 420 })
+        track.animate([{ opacity: 0.35 }, { opacity: 1 }], { duration: 200 })
     }
   })
 }

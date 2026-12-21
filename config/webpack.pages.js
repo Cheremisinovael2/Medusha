@@ -42,7 +42,7 @@ module.exports = [
               copy(site, name)
             const template = path.join(preview, 'index.html')
             compilation.fileDependencies.add(template)
-            for (const file of ['products.js', 'pages.js']) {
+            for (const file of ['products.js', 'pages.js', 'dimensions.json']) {
               const source = path.join(site, file)
               compilation.fileDependencies.add(source)
               delete require.cache[source]
@@ -50,8 +50,8 @@ module.exports = [
             const pages = require('../src/site/pages')(
               fs.readFileSync(template, 'utf8'),
             )
-            const version = (file) => createHash('sha256')
-              .update(fs.readFileSync(path.join(site, file)))
+            const version = (file, folder = site) => createHash('sha256')
+              .update(fs.readFileSync(path.join(folder, file)))
               .digest('hex')
               .slice(0, 12)
             const styleVersion = version('site.css')
@@ -60,6 +60,8 @@ module.exports = [
               const versioned = html
                 .replace('href="site.css"', `href="site.css?v=${styleVersion}"`)
                 .replace('src="shop.js"', `src="shop.js?v=${shopVersion}"`)
+                .replace(/(src|href)="(loader\.css|style\.css|motion\.js|loader\.js|main\.js)"/g,
+                  (_, attr, file) => attr + '="' + file + '?v=' + version(file, preview) + '"')
               emit(name + '.html', versioned)
             }
           },

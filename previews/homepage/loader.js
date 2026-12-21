@@ -6,7 +6,7 @@ function createLoader(root) {
     if (!Number.isFinite(fraction)) return;
     value = Math.max(value, Math.min(1, fraction));
     bar.setAttribute('aria-valuenow', Math.round(value * 100));
-    bar.firstElementChild.style.width = value * 100 + '%';
+    bar.firstElementChild.style.transform = 'scaleX(' + value + ')';
   }
   async function waitFor(resources) {
     let count = 0;
@@ -14,15 +14,10 @@ function createLoader(root) {
       Promise.resolve(resource).finally(() => progress(++count / resources.length))
     ));
     progress(1);
-    const settle = async element => {
-      void element.offsetWidth;
-      await Promise.allSettled(element.getAnimations().map(a => a.finished));
-    };
-    await settle(bar.firstElementChild);
-    root.classList.add('done');
-    await settle(root);
-    root.hidden = true;
     stop();
+    root.classList.add('done');
+    await Promise.allSettled(root.getAnimations().map(a => a.finished));
+    root.hidden = true;
     return results;
   }
   return {progress, waitFor};

@@ -1,0 +1,410 @@
+{
+  "assets/harvest.webp": [
+    2054,
+    766
+  ],
+  "assets/max.webp": [
+    1024,
+    1024
+  ],
+  "assets/bucket.webp": [
+    1200,
+    1600
+  ],
+  "assets/vision-family.webp": [
+    1085,
+    1449
+  ],
+  "assets/vision-quality.webp": [
+    350,
+    350
+  ],
+  "assets/vision-trust.webp": [
+    1170,
+    1345
+  ],
+  "assets/tea.webp": [
+    736,
+    981
+  ],
+  "assets/natalia.webp": [
+    1085,
+    1449
+  ],
+  "assets/house.webp": [
+    1086,
+    1448
+  ],
+  "assets/wild.webp": [
+    1121,
+    1403
+  ],
+  "assets/vk.webp": [
+    73,
+    73
+  ],
+  "assets/yard.webp": [
+    1576,
+    998
+  ],
+  "assets/meadow.webp": [
+    1086,
+    1448
+  ],
+  "assets/clover.webp": [
+    1086,
+    1448
+  ],
+  "assets/floral.webp": [
+    1024,
+    1536
+  ],
+  "media/comb-origin.webp": [
+    326,
+    321
+  ],
+  "media/wild-origin.webp": [
+    154,
+    153
+  ],
+  "media/today.webp": [
+    123,
+    126
+  ],
+  "media/opening.webp": [
+    1086,
+    1448
+  ],
+  "media/gold.webp": [
+    1190,
+    1322
+  ],
+  "media/perga-origin.webp": [
+    1086,
+    1448
+  ],
+  "media/hives.webp": [
+    392,
+    403
+  ],
+  "media/pour.webp": [
+    350,
+    350
+  ],
+  "media/country-road.webp": [
+    408,
+    680
+  ],
+  "media/jar.webp": [
+    210,
+    210
+  ],
+  "media/honey-sun.webp": [
+    189,
+    194
+  ],
+  "media/propolis-origin.webp": [
+    154,
+    153
+  ],
+  "media/gold-light.webp": [
+    1176,
+    1337
+  ],
+  "media/perga.webp": [
+    1122,
+    1402
+  ],
+  "media/floral-pick.webp": [
+    100,
+    124
+  ],
+  "media/laundry.webp": [
+    188,
+    194
+  ],
+  "media/gold-origin.webp": [
+    326,
+    322
+  ],
+  "media/extractor.webp": [
+    350,
+    350
+  ],
+  "media/tour0.webp": [
+    330,
+    380
+  ],
+  "media/catalog.webp": [
+    1672,
+    941
+  ],
+  "media/family.webp": [
+    910,
+    339
+  ],
+  "media/gold-table.webp": [
+    1024,
+    1536
+  ],
+  "media/honey-detail.webp": [
+    212,
+    212
+  ],
+  "media/tour2.webp": [
+    330,
+    380
+  ],
+  "media/couple.webp": [
+    1254,
+    1254
+  ],
+  "media/frames.webp": [
+    350,
+    350
+  ],
+  "media/tour1.webp": [
+    330,
+    380
+  ],
+  "media/propolis-pick.webp": [
+    941,
+    1672
+  ],
+  "media/archive.webp": [
+    392,
+    403
+  ],
+  "media/craft.webp": [
+    1536,
+    1024
+  ],
+  "media/wild-pick.webp": [
+    212,
+    212
+  ],
+  "media/gift.webp": [
+    615,
+    560
+  ],
+  "media/gold-pick.webp": [
+    1086,
+    1448
+  ],
+  "media/wild.webp": [
+    1176,
+    1337
+  ],
+  "media/old.webp": [
+    392,
+    616
+  ],
+  "media/tour3.webp": [
+    330,
+    380
+  ],
+  "media/perga-pick.webp": [
+    1086,
+    1448
+  ],
+  "media/bees.webp": [
+    1086,
+    1448
+  ],
+  "media/safety.webp": [
+    803,
+    400
+  ],
+  "media/smoke.webp": [
+    1086,
+    1448
+  ],
+  "media/home.webp": [
+    598,
+    616
+  ],
+  "media/tubs.webp": [
+    350,
+    350
+  ],
+  "media/flower.webp": [
+    350,
+    350
+  ],
+  "media/beekeeper.webp": [
+    1086,
+    1448
+  ],
+  "media/floral-origin.webp": [
+    154,
+    153
+  ],
+  "media/comb-pick.webp": [
+    1170,
+    1345
+  ],
+  "media/comb.webp": [
+    1254,
+    1254
+  ],
+  "media/propolis.webp": [
+    1131,
+    1391
+  ],
+  "media/berry.webp": [
+    350,
+    350
+  ],
+  "media/floral.webp": [
+    1024,
+    1536
+  ],
+  "compact/media-comb-pick.webp": [
+    640,
+    736
+  ],
+  "compact/assets-bucket.webp": [
+    640,
+    853
+  ],
+  "compact/media-propolis-pick.webp": [
+    640,
+    1137
+  ],
+  "compact/assets-vision-family.webp": [
+    640,
+    855
+  ],
+  "compact/media-couple.webp": [
+    640,
+    640
+  ],
+  "compact/assets-vision-trust.webp": [
+    640,
+    736
+  ],
+  "compact/media-perga-origin.webp": [
+    640,
+    853
+  ],
+  "compact/media-comb.webp": [
+    640,
+    640
+  ],
+  "compact/media-old.webp": [
+    392,
+    616
+  ],
+  "compact/media-gold.webp": [
+    640,
+    711
+  ],
+  "compact/media-gold-pick.webp": [
+    640,
+    853
+  ],
+  "compact/assets-house.webp": [
+    640,
+    853
+  ],
+  "compact/media-gold-light.webp": [
+    640,
+    728
+  ],
+  "compact/media-opening.webp": [
+    640,
+    853
+  ],
+  "compact/assets-clover.webp": [
+    640,
+    853
+  ],
+  "compact/media-bees.webp": [
+    640,
+    853
+  ],
+  "compact/assets-harvest.webp": [
+    960,
+    358
+  ],
+  "compact/media-safety.webp": [
+    640,
+    319
+  ],
+  "compact/assets-natalia.webp": [
+    640,
+    855
+  ],
+  "compact/assets-meadow.webp": [
+    640,
+    853
+  ],
+  "compact/media-beekeeper.webp": [
+    640,
+    853
+  ],
+  "compact/media-gift.webp": [
+    615,
+    560
+  ],
+  "compact/media-floral.webp": [
+    640,
+    960
+  ],
+  "compact/media-perga.webp": [
+    640,
+    800
+  ],
+  "compact/media-craft.webp": [
+    960,
+    640
+  ],
+  "compact/assets-wild.webp": [
+    640,
+    801
+  ],
+  "compact/media-gold-table.webp": [
+    640,
+    960
+  ],
+  "compact/media-catalog.webp": [
+    960,
+    540
+  ],
+  "compact/media-propolis.webp": [
+    640,
+    787
+  ],
+  "compact/media-smoke.webp": [
+    640,
+    853
+  ],
+  "compact/media-wild.webp": [
+    640,
+    728
+  ],
+  "compact/media-home.webp": [
+    598,
+    616
+  ],
+  "compact/media-perga-pick.webp": [
+    640,
+    853
+  ],
+  "compact/media-hives.webp": [
+    392,
+    403
+  ],
+  "compact/assets-yard.webp": [
+    1200,
+    760
+  ],
+  "compact/assets-tea.webp": [
+    640,
+    853
+  ],
+  "compact/assets-floral.webp": [
+    640,
+    960
+  ]
+}
