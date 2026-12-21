@@ -1,5 +1,6 @@
 const HtmlWebpackPlugin = require('html-webpack-plugin')
 const fs = require('fs')
+const { createHash } = require('crypto')
 const path = require('path')
 const root = path.resolve(__dirname, '..')
 const preview = path.join(root, 'previews/homepage')
@@ -49,8 +50,14 @@ module.exports = [
             const pages = require('../src/site/pages')(
               fs.readFileSync(template, 'utf8'),
             )
-            for (const [name, html] of Object.entries(pages))
-              emit(name + '.html', html)
+            const styleVersion = createHash('sha256')
+              .update(fs.readFileSync(path.join(site, 'site.css')))
+              .digest('hex')
+              .slice(0, 12)
+            for (const [name, html] of Object.entries(pages)) {
+              const versioned = html.replace('href="site.css"', `href="site.css?v=${styleVersion}"`)
+              emit(name + '.html', versioned)
+            }
           },
         )
       })

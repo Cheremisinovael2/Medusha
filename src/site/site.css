@@ -1032,10 +1032,26 @@ nav .more .wing {
   display: grid;
   place-items: center;
   text-align: center;
-  background: url(assets/cloud.svg) center/59.4% auto no-repeat;
+  isolation: isolate;
+  --clover-width: 59.4%;
+}
+.memory::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: var(--clover-width);
+  height: auto;
+  aspect-ratio: 856 / 845;
+  background: url(assets/cloud.svg) center / contain no-repeat;
+  pointer-events: none;
+}
+.memory.founder::before {
+  background-image: url(assets/cloud-blue.svg);
 }
 .memory.founder {
-  background-image: url(assets/cloud-blue.svg);
   color: white;
 }
 .memory > div {
@@ -1323,7 +1339,7 @@ nav .more .wing {
     height: auto;
     min-height: 100vw;
     padding: 22vw 0 29vw;
-    background-size: 100% auto;
+    --clover-width: 96%;
     margin: 12vw 0;
   }
   .memory > div,
@@ -1332,6 +1348,7 @@ nav .more .wing {
     font-size: clamp(12px, 3.4vw, 16px);
   }
   .memory:has(h2) {
+    --clover-width: 100%;
     padding-block: 21vw 24vw;
     margin-bottom: max(14vw, 58px);
   }
