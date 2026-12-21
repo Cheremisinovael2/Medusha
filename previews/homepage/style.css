@@ -39,7 +39,7 @@ header .pill{bottom:4vw;padding:.75rem 2rem}
 figure{width:27.2vw;font-weight:500}
 figure:last-child{width:41.53vw;margin-top:6.67vw}
 figure img{aspect-ratio:598/616;border-radius:.7vw}
-figure div img+img,.field img+img{position:absolute;inset:0}
+figure div picture+img,.field img+img{position:absolute;inset:0}
 figcaption{font-size:2.22vw;margin:.9vw 0}
 #catalog p{position:absolute;top:35.7vw;left:16.3vw;width:13.3rem}
 #craft{display:grid;grid-template-columns:71.8% 27.3%;gap:.9%;margin:0 2.25vw;text-align:center}
@@ -183,8 +183,6 @@ dialog::backdrop{background:#28180777}
 @media(prefers-reduced-motion:reduce){
  html{scroll-behavior:auto}
  *{transition:none!important;animation:none!important}
-}
-@media(max-width:760px){
 }
 
 #craft .history-arrow{width:.48em;font-size:4.444vw;transform:rotate(7.21deg)}

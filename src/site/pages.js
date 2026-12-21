@@ -294,7 +294,7 @@ module.exports = (source) => {
     .replace('<body', '<link rel="stylesheet" href="site.css"><body')
     .replace(/<nav>[\s\S]*?<\/nav>/, nav)
     .replace(/<footer[\s\S]*?<\/dialog>/, footer)
-    .replace('assets/floral.webp', 'media/floral.webp')
+    .replace('src="assets/floral.webp"', 'src="media/floral.webp"')
     .replace('#catalog', 'catalog.html')
     .replace('#craft', 'craft.html')
     .replace('#vision', 'history.html')

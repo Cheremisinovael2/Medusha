@@ -643,15 +643,15 @@ dialog p button {
 }
 @media (min-width: 761px) and (max-width: 1100px) {
   header {
-    height: 65vw;
+    height: 64.4vw;
   }
   header h1 {
-    top: 25%;
-    left: 26%;
-    width: 48%;
+    top: 24%;
+    left: 22%;
+    width: 56%;
   }
   header p {
-    top: 60%;
+    top: 59%;
     width: 100%;
     right: 0;
     text-align: center;
@@ -664,8 +664,10 @@ dialog p button {
     transform: translateX(50%);
   }
   #catalog p {
-    width: 27vw;
-    font-size: 1.1vw;
+    position: static;
+    width: 31vw;
+    margin: 3vw 0 0 9vw;
+    font-size: clamp(12px, 1.45vw, 16px);
   }
   #about p {
     max-width: 44vw;
@@ -687,16 +689,8 @@ dialog p button {
     grid-template-columns: repeat(2, 1fr);
     gap: 3vw;
   }
-  .carousel button {
-    top: 100%;
-    width: 44px;
-    height: 44px;
-    left: auto;
-    right: 44px;
-  }
-  .carousel button:last-child {
-    left: auto;
-    right: 0;
+  .carousel button, #catalog picture + img {
+    display: none;
   }
   .carousel {
     margin-bottom: 60px;
@@ -728,9 +722,10 @@ dialog p button {
     max-height: 95svh;
   }
   header h1 {
-    top: 28%;
-    left: 11%;
-    width: 78%;
+    top: 26%;
+    inset-inline: 0;
+    margin-inline: auto;
+    width: min(78vw, 55svh);
   }
   header p {
     top: 51%;
@@ -1015,10 +1010,15 @@ nav .more .wing {
     gap: 0;
   }
   footer div:last-child {
+    justify-items: end;
+    grid-template-columns: 1fr;
     justify-self: end;
     align-content: space-between;
     column-gap: 1vw;
     font-size: var(--footer-caption);
+  }
+  footer div:last-child span {
+    grid-column: 1;
   }
   footer div:nth-of-type(3) {
     justify-self: start;
@@ -2154,4 +2154,94 @@ footer a[target='_blank']:focus-visible {
   color: var(--ink);
   text-decoration: underline;
   padding: .6rem;
+}
+
+/* Планшетная версия главной */
+@media (min-width: 761px) and (max-width: 1100px) {
+  header .pill {
+    bottom: 5.6vw;
+    padding: 1.7vw 4vw;
+  }
+  #about {
+    height: 55.5vw;
+    grid-template-columns: 51% 45.2%;
+    border-radius: 0;
+  }
+  #about > img { height: 50vw; }
+  #about h2 { font-size: 5.7vw; }
+  #about p { font-size: 1.47vw; line-height: 1.2; }
+  #catalog {
+    display: grid;
+    grid-template-columns: 37vw 43.4vw;
+    margin: 5.7vw 3.84vw 8vw;
+  }
+  #catalog figure { width: 100%; }
+  #catalog figure:last-child img { border-radius: 1.4vw; }
+  #catalog figure:last-child {
+    grid-area: 1/2/3/3;
+    margin-top: 9.5vw;
+  }
+  #catalog figcaption { font-size: 3vw; }
+  #catalog figcaption a:before { height: 39vw; }
+  #catalog figure:last-child a:before { height: 45vw; }
+  #craft {
+    margin-inline: 3.84vw;
+    grid-template-columns: 61% 37.5%;
+    gap: 1.5%;
+  }
+  #craft > * { height: 37.5vw; }
+  #craft > img { transform: scaleX(-1); }
+  #craft h2 { font-size: 5.2vw; }
+  #craft p { font-size: 1.44vw; }
+  #craft .history-arrow { width: 3.6vw; }
+  .pin { padding-inline: 3.84vw; }
+  .values h2, #reviews h2, #faq h2, .inside main #faq h2 { font-size: 5.65vw; }
+  .slides { width: 43vw; margin-top: 8vw; }
+  .slides h3 { font-size: 2.08vw; }
+  .slides p { font-size: 1.56vw; }
+  .clover { width: min(31vw, 70svh); margin-top: 11vw; }
+  .quote {
+    height: 87vw;
+    margin: 0 0 8vw;
+    background-size: 84% auto;
+  }
+  .quote blockquote {
+    width: 63%;
+    left: 18.5%;
+    top: 46%;
+    font-size: 2.4vw;
+  }
+  .quote .portrait { right: 3.84%; top: 0; width: 20%; }
+  .quote .drawing { left: 13%; width: 8%; }
+  .quote .field { bottom: 0; left: 3.84%; width: 17%; }
+  .quote .flying { top: 68%; width: 5%; left: 67%; transform: rotate(109deg); }
+  .quote p { left: 47%; top: 80%; color: var(--ink); }
+  #reviews { margin-inline: 3.84vw; }
+  #reviews h2 span { margin-left: 28vw; }
+  #reviews h2 img { width: 5vw; }
+  .carousel { margin: 2.5vw 0 0; }
+  .rail { gap: 6vw 3.35vw; }
+  .rail .photo img:first-child { aspect-ratio: 1.19; }
+  .rail article:not(.photo) { padding: 3vw; }
+  .rail .stars { width: 14vw; }
+  .rail article p, .rail article small { font-size: 1.56vw; }
+  #faq { width: 92.32vw; }
+  #faq .hive, #faq .bloom { display: none; }
+  #faq button { padding: 1.9vw; font-size: 1.9vw; }
+  #faq p { max-width: none; margin-inline: 1.9vw; }
+  #faq h2 img, .inside main #faq h2 img { left: calc(100% + .72em); }
+}
+@media (max-width: 760px) {
+  #catalog figure:last-child { margin-top: 12vw; }
+  #craft > img { transform: scaleX(-1); }
+  #catalog figcaption a:before, #catalog figure:last-child a:before { height: 46vw; }
+  #catalog p { margin-top: 0; }
+  .quote p { color: var(--ink); top: 76%; }
+  .quote .flying { top: 65%; width: 6%; transform: rotate(109deg); }
+  .carousel { margin-bottom: 0; }
+  .rail { row-gap: 6vw; }
+  footer div:last-child { grid-template-columns: 1fr auto; }
+  .info section:first-of-type img { width: min(55%, 240px); }
+  .gallery div button { min-width: 44px; min-height: 44px; }
+  .info section + section img { width: min(36%, 160px); }
 }
