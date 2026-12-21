@@ -841,7 +841,7 @@ dialog p button {
   }
   .cloud:before {
     inset: 0;
-    background-size: 100% 100%;
+    background-size: contain;
   }
   .cloud div,
   .collage p {
@@ -1032,22 +1032,11 @@ nav .more .wing {
   display: grid;
   place-items: center;
   text-align: center;
-  background: url(assets/cloud.svg) center/59.4% 100% no-repeat;
+  background: url(assets/cloud.svg) center/59.4% auto no-repeat;
 }
 .memory.founder {
-  isolation: isolate;
-  background: none;
+  background-image: url(assets/cloud-blue.svg);
   color: white;
-}
-.memory.founder:before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: inherit;
-  background: url(assets/cloud.svg) center/59.4% 100% no-repeat;
-  filter: grayscale(1) brightness(0.77) sepia(0.35) hue-rotate(182deg)
-    saturate(2);
-  z-index: -1;
 }
 .memory > div {
   width: 40%;
@@ -1330,21 +1319,25 @@ nav .more .wing {
     width: 0.6em;
     height: 1.6em;
   }
-  .memory,
-  .memory.founder:before {
-    background-size: 100% 100%;
-  }
   .memory {
     height: auto;
-    min-height: 125vw;
-    padding: 26vw 0 34vw;
+    min-height: 100vw;
+    padding: 22vw 0 29vw;
+    background-size: 100% auto;
     margin: 12vw 0;
   }
   .memory > div,
   .memory.heritage > div {
-    width: 72%;
+    width: 74%;
     font-size: clamp(12px, 3.4vw, 16px);
   }
+  .memory:has(h2) {
+    padding-block: 21vw 24vw;
+    margin-bottom: max(14vw, 58px);
+  }
+  .memory:has(h2) > div { width: 79%; }
+  .inside main .memory p { line-height: 1.2; }
+  .memory:has(h2) p { font-size: clamp(12px, 3.25vw, 17px); }
   .memory h2 {
     width: 60vw;
     font-size: 7vw !important;
@@ -1359,6 +1352,7 @@ nav .more .wing {
     width: 6vw;
   }
   .memory > span {
+    left: 10%;
     top: 8%;
     width: 14%;
   }
@@ -1467,11 +1461,11 @@ nav .more .wing {
 }
 .info:not([data-product='wild']) section:first-of-type img {
   aspect-ratio: 1;
-  mask: url(assets/clover-mask.svg) center / contain no-repeat;
+  mask: url(assets/cloud.svg) center / contain no-repeat;
 }
 .info section + section img {
-  aspect-ratio: 100 / 124;
-  mask: url(assets/clover-mask.svg) center / 100% 100% no-repeat;
+  aspect-ratio: 856 / 845;
+  mask: url(assets/cloud.svg) center / contain no-repeat;
 }
 #catalog figure:last-child div img:first-child {
   object-position: center 89%;
@@ -1805,7 +1799,7 @@ header .hero {
   top: 54%;
 }
 .tours-page .craft-panel figure:nth-child(3) img {
-  mask: url(assets/clover-mask.svg) center/contain no-repeat;
+  mask: url(assets/cloud.svg) center/contain no-repeat;
 }
 .tours-page .craft-panel figure:nth-child(3)::before {
   content: '';
